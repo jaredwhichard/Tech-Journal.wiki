@@ -6,6 +6,7 @@ Nmap is a free and open-source tool for network and port scanning. It's primary 
 
 ### Resources 
 * https://hackertarget.com/nmap-cheatsheet-a-quick-reference-guide/
+* https://www.shellhacks.com/20-nmap-examples/
 
 ### How to use
 * -iL parameter
