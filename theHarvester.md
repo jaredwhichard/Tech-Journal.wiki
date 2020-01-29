@@ -6,7 +6,7 @@ Possible Situational Usefulness: Searching for the employees of the target and t
 * Comes packed with Kali
 
 ### Resources 
-*https://www.darknet.org.uk/2012/01/theharvester-gather-e-mail-accounts-subdomains-hosts-employee-names-information-gathering-tool/
+* https://www.darknet.org.uk/2012/01/theharvester-gather-e-mail-accounts-subdomains-hosts-employee-names-information-gathering-tool/
 
 ### Command Line Input Examples
 Syntax: theHarvester -d [domain name] -l [limit the number of results] -b [data source bing, google, linkedin, twitter]
