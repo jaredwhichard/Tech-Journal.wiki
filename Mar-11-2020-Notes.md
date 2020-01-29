@@ -1,5 +1,5 @@
 ### Class: Ethical Hacking & Penetration Testing
-### Week: 8
+### Week: 9
 ### Day: Wednesday
 ## Class Activities / Labs
 
