@@ -9,5 +9,5 @@
 
 ### Command Line Input Examples
 * 
-## USE CASES
+## Use Cases
 1. 
