@@ -1,5 +1,6 @@
 ### Description
 Early Stage Recon tool designed to gather emails, subdomains, hosts, employee names, open ports and banners from different public sources.
+Possible Situational Usefulness: Searching for the employees of the target and their title on LinkedIn 
 ***
 ### Installation
 * Comes packed with Kali
