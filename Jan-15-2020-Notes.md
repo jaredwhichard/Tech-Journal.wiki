@@ -9,7 +9,7 @@
 # Topic:
 ### Tools Used
 Google Hacking resources:
-https://www.exploit-db.com/google-hacking-database/ (Links to an external site.)
+https://www.exploit-db.com/google-hacking-database/ 
 http://www.powersearchingwithgoogle.com/course/aps/skills
 * [[Netcraft]]
 * [[metagoofil]]
