@@ -6,8 +6,8 @@ Metagoofil is an information gathering tool that extracts potentially valuable p
 * Adam’s [Tutorial](https://docs.google.com/document/d/1pJ_2EzVwYsManMDPdf51jLZ4pbaqCtpINurKTLRdXIo/edit?usp=sharing) on metagoofil- This method didn’t work for me. 
 * Github Clone
   * Git clone https://github.com/laramies/metagoofil.git
-  * Cd metagoofil
-  * Python metagoofil.py
+  * cd metagoofil
+  * python metagoofil.py
     * Issue commands with this prefix.
 
 
