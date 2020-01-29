@@ -7,7 +7,7 @@ Operating Systems and internet-based applications are common sources of security
 ***
 ## * [[Tools]]
 * * [[ Jan-15-2020 Notes]] Passive Recon
-* * [[ Jan-22-2020 Notes]]
+* * [[ Jan-22-2020 Notes]] Learning about Filters & Scanning
 * * [[ Jan-29-2020 Notes]]
 * * [[ Feb-5-2020 Notes]]
 * * [[ Feb-12-2020 Notes]]
