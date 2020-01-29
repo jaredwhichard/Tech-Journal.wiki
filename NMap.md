@@ -5,7 +5,13 @@ Nmap is a free and open-source tool for network and port scanning. It's primary 
 * 
 
 ### Resources 
-*
+* https://hackertarget.com/nmap-cheatsheet-a-quick-reference-guide/
+
+### How to use
+* -iL parameter
+  * Scans targets from a text file, specific host addresses are put into a txt file and they will be used as the target of the scan
+  * nmap -sT -T5 -iL OpenIPs.txt
+  * OpenIPs.txt is a list of space or break separated addresses: 192.168.4.241 192.168.4.242 192.168.4.243 192.168.4.244 
 
 ### Command Line Input Examples
 * nmap 192.168.4.243/24
