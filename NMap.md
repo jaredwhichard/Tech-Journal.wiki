@@ -15,3 +15,5 @@ Nmap is a free and open-source tool for network and port scanning. It's primary 
 * nmap -sT -T5 -F -Pn 192.168.4.240/28
 * nmap -sT -T5 -F -Pn -iL OpenIPs.txt
 * nmap -sT -T5 -F -Pn -iL OpenIPs.txt
+## Use Cases
+1. [[Jan-22-2020 Notes]]
