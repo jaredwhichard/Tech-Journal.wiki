@@ -2,7 +2,8 @@
 Nmap is a free and open-source tool for network and port scanning. It's primary function is to probe a network to test for available hosts and the status of their ports, but the scans can be tailored to suit your individual need.
 ***
 ### Installation
-* 
+* Preloaded on Kali
+* https://nmap.org/download.html
 
 ### Resources 
 * https://hackertarget.com/nmap-cheatsheet-a-quick-reference-guide/
