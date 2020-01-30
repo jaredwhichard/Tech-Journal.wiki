@@ -8,7 +8,7 @@ Examines the basic principles and methodologies used in the design of both local
 ## [[Tools]]
 1. [[ Jan-16-2020 Notes ]] 
 2. [[ Jan-23-2020 Notes ]] 
-3. [[ Jan-30-2020 Notes ]] 
+3. [[ Jan-30-2020 Notes ]] DHCP, scaling
 4. [[ Feb-6-2020 Notes ]]
 5. [[ Feb-13-2020 Notes ]]
 6. [[ Feb-20-2020 Notes ]]
