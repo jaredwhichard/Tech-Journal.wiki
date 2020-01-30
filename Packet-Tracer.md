@@ -3,14 +3,35 @@
 Packet Tracer is a virtualization tool that simulates a network and the devices.
 ***
 ### Installation
-*
+* In order to download and use this tool you need to have a Cisco Net Academy Account and enroll in a course. https://www.netacad.com/courses/intro-packet-tracer/
 
 ### Resources 
 *
 
-### How to use
-* 
-  * 
+## How to use
+### * Navigating Cisco modes (Switches and Routers)
+  * On terminal in Cisco Devices there are different modes 
+that grant levels of permission to make changes.
+  * User EXEC Mode
+    * CLI: default
+    * Command line will display the prefix: Router>
+  * Privileged EXEC Mode
+    * CLI (from EXEC): "Enabled"
+    * Command line will display the prefix: Router#
+  * Global Config Mode
+    * CLI (from Privileged EXEC): "configure"
+    * Command line will display the prefix: Router(config)#
+  * Interface Config Mode
+    * CLI (from Global Config): "interface"
+    * Command line will display the prefix: Router(config-if)#
+
+
+* Creating VLANS on switch
+  * Select the Switch, CLI tab, and ensure that you are in Global Config Mode
+  * Create a new VLAN where "vlan-id" is the name of the VLAN and "vlan range" is the address associated with the VLAN.
+
+* Setting access and trunk ports on switch
+* Configure interfaces in "ranges"
 
 ### Command Line Input Examples
 * 
