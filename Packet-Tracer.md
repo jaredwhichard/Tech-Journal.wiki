@@ -27,6 +27,7 @@ that grant levels of permission to make changes.
   * Configure a VLAN
     * CLI (from Default): config
     * CLI (from Config Mode) (config)#interface vlan 1
+    * Set a IP address CLI: (config-if)#ip address [ip address] [subnet mask]
 
 
 * Creating VLANS on switch
