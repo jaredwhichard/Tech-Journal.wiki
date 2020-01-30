@@ -11,3 +11,6 @@ WireShark is an open source packet tracer that allows you to analyze the network
 ### Filter Examples
 * Tcp.port == 80 
   * Filters for port 80, AKA http
+* bootp
+  * Fliters DHCP Packets on port 66 and 67. bootp is a legacy service that used those ports.
+
