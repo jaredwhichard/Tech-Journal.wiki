@@ -24,6 +24,9 @@ that grant levels of permission to make changes.
   * Interface Config Mode
     * CLI (from Global Config): "interface"
     * Command line will display the prefix: Router(config-if)#
+  * Configure a VLAN
+    * CLI (from Default): config
+    * CLI (from Config Mode) (config)#interface vlan 1
 
 
 * Creating VLANS on switch
