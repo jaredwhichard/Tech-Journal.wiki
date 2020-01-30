@@ -14,7 +14,10 @@ Nmap is a free and open-source tool for network and port scanning. It's primary 
   * Scans targets from a text file, specific host addresses are put into a txt file and they will be used as the target of the scan
   * nmap -sT -T5 -iL OpenIPs.txt
   * OpenIPs.txt is a list of space or break separated addresses: 192.168.4.241 192.168.4.242 192.168.4.243 192.168.4.244 
-
+* T1-T5 Scan Frequency
+  * The speed of the scan can be affected with this variable. T1 represents the slowest possibility and is very unlikely to be noticed. T5 is the fastest and might cause the scan to encounter some issues because of the speed of request, this is used if you don't mind being noticed.
+* Vs, details the options detects what services are running on which ports.
+* O Attempts to detect the operating system, this is not always accurate but Nmap has a very large database of possible OS's.
 ### Command Line Input Examples
 * nmap 192.168.4.243/24
   * Default scan
