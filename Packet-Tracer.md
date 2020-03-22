@@ -36,12 +36,14 @@ that grant levels of permission to make changes.
   * Interface Config Mode
     * CLI (from Global Config): "interface"
     * Command line will display the prefix: Router(config-if)#
-  * Configure a VLAN
+### VLANs
     * CLI (from Default): config
     * CLI (from Config Mode): (config)#interface vlan 1
     * Set a IP address CLI: (config-if)#ip address [ip address] [subnet mask]
 
 * Creating VLANS on switch
+* Setting access and trunk ports on switch
+* Configure interfaces in "ranges"
 ### OSPF
   * Open Shortest Path First is a routing protocol that allows devices to communicate between internal networks.
   * IGP (Internal Gateway Protocol), functions within an organization, carries information about infrastructure prefixes.
@@ -56,8 +58,7 @@ based on geographical location
       * CLI (from router Config): #(config-router) network [network_address] [wildcard_mask] area 0 
   
 
-* Setting access and trunk ports on switch
-* Configure interfaces in "ranges"
+
 
 ### Command Line Input Examples
 * 
