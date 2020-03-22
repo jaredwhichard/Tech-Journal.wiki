@@ -12,15 +12,7 @@ Packet Tracer is a virtualization tool that simulates a network and the devices.
 ### Router/ Switch Setup
   * Turn on Routing on multi-Layer switches
     * (config)ip routing
-  * Configure VLAN addresses
-    * Select the Switch, CLI tab, and ensure that you are in Global Config Mode
-    * Create a new VLAN where "vlan-id" is the name of the VLAN and "vlan range" is the address associated with the VLAN, followed by the subnet range of that vlan VARRIES.
-    * CLI:
-      * enable
-      * conf t
-      * interface vlan "vlan-id"
-      * ip address "vlan range" 255.255.255.0
-      * exit #Rinse and repeat
+ 
 ### Navigating Cisco modes (Switches and Routers)
   * On terminal in Cisco Devices there are different modes 
 that grant levels of permission to make changes.
@@ -37,13 +29,18 @@ that grant levels of permission to make changes.
     * CLI (from Global Config): "interface"
     * Command line will display the prefix: Router(config-if)#
 ### VLANs
-    * CLI (from Default): config
-    * CLI (from Config Mode): (config)#interface vlan 1
-    * Set a IP address CLI: (config-if)#ip address [ip address] [subnet mask]
-
-* Creating VLANS on switch
-* Setting access and trunk ports on switch
-* Configure interfaces in "ranges"
+    * Select the Switch, CLI tab, and ensure that you are in Global Config Mode
+    * Create a new VLAN where "vlan-id" is the name of the VLAN and "vlan range" is the address associated with the VLAN, followed by the subnet range of that vlan VARRIES.
+    * Assign VLANs to ports
+      * CLI (from Default): `config`
+      * CLI (from Config Mode): `(config)#interface vlan [vlan-id]`
+      * Set a IP address CLI: `(config-if)#ip address [ip address] [subnet mask]`
+    * Configure interfaces in "ranges"
+      * CLI (from EXEC): `enable`
+      * CLI (from Default): `conf t`
+      * CLI (from Config): `interface range FastEthernet 0/[port-port e.g. 1-6]`
+      * CLI (from Config range): `(config-if-range)switchport access vlan [vlan-id]`
+      * exit #Rinse and repeat
 ### OSPF
   * Open Shortest Path First is a routing protocol that allows devices to communicate between internal networks.
   * IGP (Internal Gateway Protocol), functions within an organization, carries information about infrastructure prefixes.
@@ -54,8 +51,8 @@ based on geographical location
     * Frequently Used Wildcard Masks: <br/>Subnet /27 255.255.255.224 Wildcard 0.0.0.31 <br/>Subnet /28 255.255.255.240 Wildcard 0.0.0.15 <br/>Subnet /29 255.255.255.248 Wildcard 0.0.0.7 <br/>Subnet /30 255.255.255.252 Wildcard 0.0.0.3 
   * Configuring OSPF
     * Start by creating an OSPF Interface
-      * CLI (from Config Mode): (config)#router ospf [instance number, e.g. 1]
-      * CLI (from router Config): #(config-router) network [network_address] [wildcard_mask] area 0 
+      * CLI (from Config Mode): `(config)#router ospf [instance number, e.g. 1]`
+      * CLI (from router Config): `#(config-router) network [network_address] [wildcard_mask] area 0` 
   
 
 
