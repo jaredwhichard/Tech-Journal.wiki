@@ -55,8 +55,7 @@ based on geographical location
       * CLI (from router Config): `#(config-router) network [network_address] [wildcard_mask] area 0` 
       * All of the adjoining networks are added to this list, there fore the previous step is repeated.
   * Configure OSPF with VLANs
-
-
+    * CLI (from Config Mode): ip routing
 
 ### Command Line Input Examples
 * 
