@@ -49,7 +49,7 @@ that grant levels of permission to make changes.
 based on geographical location
   * Wildcard Mask, This value is basically the inverse of the subnet mask, e.g. wildcard mask for subnet mask 255.255.255.0 is 0.0.0.255
     * To calculate this, subtract the subnet mask from 255.255.255.255
-    * Frequently Used Wildcard Masks: Subnet /27 255.255.255.224 Wildcard 0.0.0.31 Subnet /28 255.255.255.240 Wildcard 0.0.0.15 Subnet /29 255.255.255.248 Wildcard 0.0.0.7 Subnet /30 255.255.255.252 Wildcard 0.0.0.3 
+    * Frequently Used Wildcard Masks: <br/>Subnet /27 255.255.255.224 Wildcard 0.0.0.31 <br/>Subnet /28 255.255.255.240 Wildcard 0.0.0.15 <br/>Subnet /29 255.255.255.248 Wildcard 0.0.0.7 <br/>Subnet /30 255.255.255.252 Wildcard 0.0.0.3 
   * Configuring OSPF
     * Start by creating an OSPF Interface
       * CLI (from Config Mode): (config)#router ospf [instance number, e.g. 1]
