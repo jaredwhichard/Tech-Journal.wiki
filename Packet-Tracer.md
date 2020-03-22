@@ -17,30 +17,30 @@ Packet Tracer is a virtualization tool that simulates a network and the devices.
   * On terminal in Cisco Devices there are different modes 
 that grant levels of permission to make changes.
   * User EXEC Mode
-    * CLI: default
+    * CLI: `default`
     * Command line will display the prefix: Router>
   * Privileged EXEC Mode
-    * CLI (from EXEC): "Enabled"
+    * CLI (from EXEC): `Enabled`
     * Command line will display the prefix: Router#
   * Global Config Mode
-    * CLI (from Privileged EXEC): "configure"
+    * CLI (from Privileged EXEC): `configure` or `config t` 
     * Command line will display the prefix: Router(config)#
   * Interface Config Mode
-    * CLI (from Global Config): "interface"
+    * CLI (from Global Config): `interface`
     * Command line will display the prefix: Router(config-if)#
 ### VLANs
-    * Select the Switch, CLI tab, and ensure that you are in Global Config Mode
-    * Create a new VLAN where "vlan-id" is the name of the VLAN and "vlan range" is the address associated with the VLAN, followed by the subnet range of that vlan VARRIES.
-    * Assign VLANs to ports
-      * CLI (from Default): `config`
-      * CLI (from Config Mode): `(config)#interface vlan [vlan-id]`
-      * Set a IP address CLI: `(config-if)#ip address [ip address] [subnet mask]`
-    * Configure interfaces in "ranges"
-      * CLI (from EXEC): `enable`
-      * CLI (from Default): `conf t`
-      * CLI (from Config): `interface range FastEthernet 0/[port-port e.g. 1-6]`
-      * CLI (from Config range): `(config-if-range)switchport access vlan [vlan-id]`
-      * exit #Rinse and repeat
+  * Select the Switch, CLI tab, and ensure that you are in Global Config Mode
+  * "vlan-id" is the name of the VLAN 
+  * Assign VLANs to ports
+    * CLI (from Default): `config`
+    * CLI (from Config Mode): `(config)#interface vlan [vlan-id]`
+    * Set a IP address CLI: `(config-if)#ip address [ip address] [subnet mask]`
+  * Configure interfaces in "ranges"
+    * CLI (from EXEC): `enable`
+    * CLI (from Default): `conf t`
+    * CLI (from Config): `interface range FastEthernet 0/[port-port e.g. 1-6]`
+    * CLI (from Config range): `(config-if-range)switchport access vlan [vlan-id]`
+    * exit 
 ### OSPF
   * Open Shortest Path First is a routing protocol that allows devices to communicate between internal networks.
   * IGP (Internal Gateway Protocol), functions within an organization, carries information about infrastructure prefixes.
