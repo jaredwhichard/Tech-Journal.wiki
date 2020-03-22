@@ -38,12 +38,22 @@ that grant levels of permission to make changes.
     * Command line will display the prefix: Router(config-if)#
   * Configure a VLAN
     * CLI (from Default): config
-    * CLI (from Config Mode) (config)#interface vlan 1
+    * CLI (from Config Mode): (config)#interface vlan 1
     * Set a IP address CLI: (config-if)#ip address [ip address] [subnet mask]
 
-
 * Creating VLANS on switch
-  
+### OSPF
+  * Open Shortest Path First is a routing protocol that allows devices to communicate between internal networks.
+  * IGP (Internal Gateway Protocol), functions within an organization, carries information about infrastructure prefixes.
+  * OSPF is it’s own Layer 4 protocol along with TCP and UDP, in packets it is labeled as type 89. Might mess up an advanced firewall, point of failure and of attack. Uses AREA to determine which routers listen/talk to each other, usually 
+based on geographical location
+  * Wildcard Mask, This value is basically the inverse of the subnet mask, e.g. wildcard mask for subnet mask 255.255.255.0 is 0.0.0.255
+    * To calculate this, subtract the subnet mask from 255.255.255.255
+    * Frequently Used Wildcard Masks: Subnet /27 255.255.255.224 Wildcard 0.0.0.31 Subnet /28 255.255.255.240 Wildcard 0.0.0.15 Subnet /29 255.255.255.248 Wildcard 0.0.0.7 Subnet /30 255.255.255.252 Wildcard 0.0.0.3 
+  * Configuring OSPF
+    * Start by creating an OSPF Interface
+      * CLI (from Config Mode): (config)#router ospf [instance number, e.g. 1]
+      * CLI (from router Config): #(config-router) network [network_address] [wildcard_mask] area 0 
   
 
 * Setting access and trunk ports on switch
