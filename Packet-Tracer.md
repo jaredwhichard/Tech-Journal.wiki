@@ -53,7 +53,8 @@ based on geographical location
     * Start by creating an OSPF Interface
       * CLI (from Config Mode): `(config)#router ospf [instance number, e.g. 1]`
       * CLI (from router Config): `#(config-router) network [network_address] [wildcard_mask] area 0` 
-  
+      * All of the adjoining networks are added to this list, there fore the previous step is repeated.
+  * Configure OSPF with VLANs
 
 
 
