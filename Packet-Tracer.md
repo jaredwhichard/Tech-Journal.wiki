@@ -6,7 +6,7 @@ Packet Tracer is a virtualization tool that simulates a network and the devices.
 * In order to download and use this tool you need to have a Cisco Net Academy Account and enroll in a course. https://www.netacad.com/courses/intro-packet-tracer/
 
 ### Resources 
-*
+* For BGP set-up [Cisco Document](https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus6000/sw/unicast/6_x/cisco_n6k_layer3_ucast_cfg_rel_602_N2_1/l3_bgp.html)
 
 ## How to use
 ### Router/ Switch Setup
@@ -57,14 +57,18 @@ based on geographical location
   * Configure OSPF with VLANs
     * CLI (from Config Mode): ip routing
 ### BGP
+  * Border Gateway Protocol (BGP) uses Autonomous System Numbers (ASN) as its identifier, this is a unique identifier for all BGP connected organizations. 
   * Set the Default Route to the ISP
     * CLI (from Config Mode): `ip route 0.0.0.0 0.0.0.0 [ISP address e.g. 192.168.2.1]`
   * Send default route to other routers in the area
     * `(config)#router ospf 1`
     * `(config-router)#default-information originate`
   * Using BGP begin advertising the OSPF routes
-    * `(config)#router bgp 1`
+    * `(config)#router bgp [Atonomous System Number]`
+      * Not-so-pro Tip: If you assign the wrong ASN the BGP process & settings need to be deleted, this is very simple.
+      * CLI (from Config Mode): no router bgp [ASN you made by mistake]
     * `(config-router)#redistribute ospf 1`
+    * `(config-router)#neighbor 192.168.2.1 remote-as 1010`
 ### Command Line Input Examples
 * 
 
