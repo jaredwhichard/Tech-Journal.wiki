@@ -69,8 +69,31 @@ based on geographical location
       * CLI (from Config Mode): no router bgp [ASN you made by mistake]
     * `(config-router)#redistribute ospf 1`
     * `(config-router)#neighbor 192.168.2.1 remote-as 1010`
+    * `(config-router)#network 192.168.2.0 mask 255.255.255.252` # for internal network 192.168.2.0/30
+  * Note that these steps must be repeated on each router, establishing a BGP routing table that notes neighboring routers
+
 ### Command Line Input Examples
 * 
 
 ## Use Cases
-1. 
+1. Lab 8-2
+  * Vermont ISP
+    * (config)#router bgp 1010
+    * (config-router)#network 192.168.1.0 mask 255.255.255.252
+    * (config-router)#neighbor 192.168.1.2 remote-as 2054
+    * (config-router)#neighbor 192.168.2.2 remote-as 3033
+  * Pacific ISP
+    * (config)#router bgp 2054
+    * (config-router)#network 192.168.3.0 mask 255.255.255.252
+    * (config-router)#network 192.168.4.0 mask 255.255.255.252
+    * (config-router)#neighbor 192.168.1.1 remote-as 1010
+    * (config-router)#neighbor 192.168.3.2 remote-as 34908
+    * (config-router)#neighbor 192.168.4.2 remote-as 5132
+  * Customer Co.
+    * (config)#router bgp 5132
+    * (config-router)#network 10.200.24.1 mask 255.255.255.0
+    * (config-router)#neighbor 192.168.4.1 remote-as 2054
+  * Partner Co.
+    * (config)#router bgp 34908
+    * (config-router)#network 10.15.6.0 mask 255.255.255.0
+    * (config-router)#neighbor 192.168.3.1 remote-as 2054
