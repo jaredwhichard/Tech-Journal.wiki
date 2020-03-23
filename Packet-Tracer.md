@@ -56,7 +56,15 @@ based on geographical location
       * All of the adjoining networks are added to this list, there fore the previous step is repeated.
   * Configure OSPF with VLANs
     * CLI (from Config Mode): ip routing
-
+### BGP
+  * Set the Default Route to the ISP
+    * CLI (from Config Mode): `ip route 0.0.0.0 0.0.0.0 [ISP address e.g. 192.168.2.1]`
+  * Send default route to other routers in the area
+    * `(config)#router ospf 1`
+    * `(config-router)#default-information originate`
+  * Using BGP begin advertising the OSPF routes
+    * `(config)#router bgp 1`
+    * `(config-router)#redistribute ospf 1`
 ### Command Line Input Examples
 * 
 
