@@ -16,7 +16,7 @@ Operating Systems and internet-based applications are common sources of security
 * * [[ Mar-4-2020 Notes]]
 * * [[ Mar-11-2020 Notes]]
 * * [[ Mar-18-2020 Notes]]
-* * [[ Mar-25-2020 Notes]]
+* * [[ Mar-25-2020 Notes]] Password "Cracking" Linux
 * * [[ Apr-1-2020 Notes]]
 * * [[ Apr-8-2020 Notes]]
 * * [[ Apr-15-2020 Notes]]
