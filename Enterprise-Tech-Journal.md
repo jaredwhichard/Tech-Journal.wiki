@@ -1,6 +1,8 @@
 # Enterprise is Hard
 Due to the structure of Enterprise Network & Security Controls centering around network configuration, I will approch this tech journal by going over individual systems along with their uses and examples of setup. This will be followed by a "Cheat Sheet" for assessments. 
-<p>`Are you using vCenter??? Did you set your Network Adapters???`</p>
+<p>
+`Are you using vCenter??? Did you set your Network Adapters???`
+</p>
 ## VYOS
 ### Description 
 VYOS is the system that we use for a Firewall. It is based on CentOS but operates separately, with unique commands and configuration methods. 
