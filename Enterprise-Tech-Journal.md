@@ -1,5 +1,5 @@
 # Enterprise is Hard
-Due to the structure of Enterprise Network & Security Controls centering around network configuration, I will approch this tech journal by going over individual systems along with their uses and examples of setup. This will be followed by a "Cheat Sheet" for assessments.
+Due to the structure of Enterprise Network & Security Controls centering around network configuration, I will approch this tech journal by going over individual systems along with their uses and examples of setup. This will be followed by a "Cheat Sheet" for assessments. </br>
 `Are you using vCenter??? Did you set your Network Adapters???`
 ## VYOS
 ### Description 
