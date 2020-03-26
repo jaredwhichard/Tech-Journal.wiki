@@ -1,0 +1,79 @@
+# Enterprise is Hard
+Due to the structure of Enterprise Network & Security Controls centering around network configuration, I will approch this tech journal by going over individual systems along with their uses and examples of setup. This will be followed by a "Cheat Sheet" for assessments.
+## VYOS
+### Description 
+VYOS is the system that we use for a Firewall. It is based on CentOS but operates separately, with unique commands and configuration methods. 
+
+### Resources 
+
+
+## How to use
+### Set Interfaces
+***
+## (OS)
+### Description 
+
+### Resources 
+
+## How to use
+### (Task)
+***
+## (OS)
+### Description 
+
+### Resources 
+
+## How to use
+### (Task)
+***
+## Cheat Sheet
+Add a CentOS 7 Privileged user
+adduser jared
+passwd jared
+usermod -aG wheel jared
+CentOS 7 Disallow root login
+vim /etc/ssh/sshd_config
+Find the following ling #PermitRootLogin yes
+Change the yes to no and remove the comment character at the beginning of the line:
+PermitRootLogin no
+Restart the sshd service.
+service sshd restart
+VYOS Hostname
+Conf
+Set system host-name fwmgmt-jared
+Commit
+save
+Firewall Set address
+Show interfaces
+Conf
+Set interface ethernet etho description SEC350-LAN
+Set interface ethernet eth1 description SEC350-MGMT
+Set interface ethernet eth0 address 172.16.150.3/24
+Set interface ethernet eth1 address 172.16.200.2/28fire
+Firewall troubleshooting
+tail /var/log/messages
+show system
+show firewall 
+show firewall name DMZ-to-WAN
+show zone
+NAT Rules
+Zone Policies
+Static Route
+set firewall name LAN-to-DMZ rule 20 action accept
+set firewall name LAN-to-DMZ rule 20 destination address 172.16.50.4
+set firewall name LAN-to-DMZ rule 20 destination port 3128
+set firewall name LAN-to-DMZ rule 20 protocol tcp
+set firewall name LAN-to-DMZ rule 20 description “Connection to the Proxy”
+
+
+State established
+Set firewall name WAN-to-DMZ rule 1 state established enable 
+Squid Config
+Sudo yum install squid
+sudo systemctl start squid
+sudo systemctl enable squid
+firewall-cmd --zone=public --add-service=squid --permanent
+firewall-cmd --reload
+Check Functionality with
+sudo systemctl status squid
+firewall-cmd --list-all
