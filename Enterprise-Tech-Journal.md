@@ -11,14 +11,43 @@ VYOS is the system that we use for a Firewall. It is based on CentOS but operate
 
 ## How to use
 ### Set Interfaces
-***
-## (OS)
-### Description 
+* show interfaces
+* conf
+* set interface ethernet etho description SEC350-LAN
+* set interface ethernet eth1 description SEC350-MGMT
+* set interface ethernet eth0 address 172.16.150.3/24
+* set interface ethernet eth1 address 172.16.200.2/28
+### Set VYOS Hostname
+* conf
+* set system host-name fwmgmt-jared
+* commit
+* save
+###
+* tail /var/log/messages
+* show system
+* show firewall 
+  * show firewall name DMZ-to-WAN
+* show zone
 
+***
+## CentOS
+### Description 
+Linux utility open 
 ### Resources 
 
 ## How to use
-### (Task)
+### Add a privileged user from root. Important to has a named user account.
+* adduser jared
+* passwd jared
+  * This will allow you to enter your password twice, name it something catchy like: password1
+* usermod -aG wheel jared
+### Disallow remote root login
+* vim /etc/ssh/sshd_config
+  * Find the following ling #PermitRootLogin yes
+* Change the yes to no and remove the comment character at the beginning of the line:
+  * permitRootLogin no
+* service sshd restart
+  * Restart the sshd service.
 ***
 ## (OS)
 ### Description 
