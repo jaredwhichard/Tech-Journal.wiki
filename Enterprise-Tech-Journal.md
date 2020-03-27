@@ -8,7 +8,6 @@ VYOS is the system that we use for a Firewall. It is based on CentOS but operate
 
 ### Resources 
 
-
 ## How to use
 ### Set Interfaces
 * show interfaces
@@ -22,12 +21,21 @@ VYOS is the system that we use for a Firewall. It is based on CentOS but operate
 * set system host-name fwmgmt-jared
 * commit
 * save
-###
+### Add State Established rule
+* Set firewall name WAN-to-DMZ rule 1 state established enable 
+### Firewall Troubleshooting
 * tail /var/log/messages
 * show system
 * show firewall 
   * show firewall name DMZ-to-WAN
 * show zone
+
+### How to set a Static Route
+* set firewall name LAN-to-DMZ rule 20 action accept
+* set firewall name LAN-to-DMZ rule 20 destination address 172.16.50.4
+* set firewall name LAN-to-DMZ rule 20 destination port 3128
+* set firewall name LAN-to-DMZ rule 20 protocol tcp
+* set firewall name LAN-to-DMZ rule 20 description “Connection to the Proxy”
 
 ***
 ## CentOS
@@ -48,6 +56,15 @@ Linux utility open
   * permitRootLogin no
 * service sshd restart
   * Restart the sshd service.
+### Squid Config
+* sudo yum install squid
+* sudo systemctl start squid
+* sudo systemctl enable squid
+* firewall-cmd --zone=public --add-service=squid --permanent
+* firewall-cmd --reload
+Check Functionality with:
+* sudo systemctl status squid
+* firewall-cmd --list-all
 ***
 ## (OS)
 ### Description 
