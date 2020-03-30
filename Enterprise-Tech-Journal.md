@@ -21,6 +21,19 @@ VYOS is the system that we use for a Firewall. It is based on CentOS but operate
 * set system host-name fwmgmt-jared
 * commit
 * save
+### Set the default gateway and DNS server.
+On fw01, the gateway to our network, gateway address and DNS server are set to the class WAN. On the Mgmt firewall they are set to the Gateway Firewall. </br> 
+Example shown of FWMGMT
+* conf
+* set system gateway-address 172.16.150.2
+* set system name-server 172.16.150.2
+* commit
+* save
+### Configure DNS forwarding
+* conf
+* set service dns forwarding listen-on eth1
+* commit
+* save
 ### Add State Established rule
 * Set firewall name WAN-to-DMZ rule 1 state established enable 
 ### Firewall Troubleshooting
