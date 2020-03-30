@@ -34,6 +34,14 @@ Example shown of FWMGMT
 * set service dns forwarding listen-on eth1
 * commit
 * save
+### Configuring fw-MGMT for NAT and DNS Forwarding on fw-MGMT
+* configure
+* set nat source rule 10 description “NAT FROM MGMT to LAN”
+* set nat source rule 10 outbound-interface eth0
+* set nat source rule 10 source address 172.16.200.0/28
+* set nat source rule 10 translation address masquerade
+* commit
+* save
 ### Add State Established rule
 * Set firewall name WAN-to-DMZ rule 1 state established enable 
 ### Firewall Troubleshooting
