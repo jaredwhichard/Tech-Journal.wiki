@@ -52,6 +52,8 @@ Example shown of FWMGMT
 * show zone
 
 ### How to set a Static Route
+set protocol static route (source IP/cidr) next-hop (dest IP)
+### Set a Proxy Rule
 * set firewall name LAN-to-DMZ rule 20 action accept
 * set firewall name LAN-to-DMZ rule 20 destination address 172.16.50.4
 * set firewall name LAN-to-DMZ rule 20 destination port 3128
