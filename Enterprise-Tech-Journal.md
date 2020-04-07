@@ -44,7 +44,8 @@ Example shown of FWMGMT
 * save
 ### Create a new zone
 * Create and link firewall zones to interfaces
-  * set zone-policy zone `(Zone Name)` interface `(interface name e.g. eth0)`
+  * set zone-policy zone `(Zone Name, e.g. LAN)` interface `(interface name e.g. eth0)`
+set zone-policy zone (Zone Name, e.g. MGMT) interface (interface name e.g. eth1)
 * Set simple Firewall rules
   * set firewall name `(Firewall, e.g. MGMT-to-LAN)` default-action drop
   * set firewall name `(Firewall, e.g. MGMT-to-LAN)` enable-default-log
