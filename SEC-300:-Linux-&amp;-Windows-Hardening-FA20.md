@@ -56,7 +56,7 @@ Make changes in the useradd config file that enables certain features without ex
 > > Make the Skel default file and default function of useradd.
 > > > * Scroll down and uncomment variable `SKEL=/etc/skel` 
 * Test the change by creating a new user (Make sure to use the -m flag which creates the users home directory): `useradd -m -d /home/temp temp`
-  * If you forget to use the -m flag the first time, create it like so: `useradd -m /temp
+  * If you forget to use the -m flag the first time, create it like so: `useradd -m /temp`
 * View the users default shell: `tail etc/passwd`
 * Check that the users home directory exists: `ls -ls /home/temp`
 * Increase the permissions for your temp: `chmod 700 /home/temp/`
