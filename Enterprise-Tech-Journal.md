@@ -137,11 +137,26 @@ Linux utility open
 * If you don't have it, start by updating the local Apache package: ~ sudo yum update httpd `
 * Then install the Apache package: ` sudo yum install httpd `
 * Once the package is installed the local firewall needs to be changed in order to allow the service: ` sudo firewall-cmd --permanent --add-service=http `
-* Add a rule for https as well: ` susudo firewall-cmd --permanent --add-service=https `
+* Add a rule for https as well: ` sudo firewall-cmd --permanent --add-service=https `
 * Reload the local firewall to enact the changes: ` sudo firewall-cmd --reload `
+* Check the list of firewall rules: ` sudo firewall-cmd --list-all `
 * Start the service: ` sudo systemctl start httpd `
 * Check to make sure that it is running smoothly: ` sudo systemctl status httpd `
+* Modify the rsyslog config file: ` vim /etc/rsyslog.conf `
+* Uncomment the lines $ModLoad imudp, $UDPServerRun 514, $ModLoad imtcp, $InputTCPServerRun 514 
 
+### Configure rsyslog
+* Add firewall rules to allow port 514 TCP: ` sudo firewall-cmd --permanent --add-port=514/tcp `
+* Add firewall rules to allow port 514 UDP: ` sudo firewall-cmd --permanent --add-port=514/udp `
+* Reload the local firewall to enact the changes: ` sudo firewall-cmd --reload `
+* Check the list of firewall rules: ` sudo firewall-cmd --list-all `
+* Restart the rsyslog service: ` systemctl restart rsyslog `
+* Check that the server is listening to port 514: ` sudo netstat -tupan | grep 514 `
+* Changes need to be made to logged systems like web01, create a conf file: ` vim /etc/rsyslog.d/sec350.conf ~
+* Populate the conf file with: ` user.notice @172.16.50.5 `
+* Restart the service on the logged system: `sudo systemctl restart rsyslog `
+* Perform a test by openly reading the logs, on the logging server: ` tail -f /var/log/messages `
+* Send a message to the logging server from a client device: ` logger -t test TESTfromWEB01toLOG01 `
 
 ### Disallow remote root login
 * vim /etc/ssh/sshd_config
