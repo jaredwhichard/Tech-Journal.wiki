@@ -47,6 +47,7 @@ VYOS is the system that we use for a Firewall. It is based on CentOS but operate
 * Set the address, make sure to include subnet mask: ` set interface ethernet eth1 address 172.16.200.2/28 `
 
 ### Set the default gateway and DNS server.
+* Open the config terminal: ` conf `
 * Configure the default gateway, in this case fw01 uses the class WAN address as the gateway: ` set protocols static route 0.0.0.0/0 next-hop 10.0.17.2 `
 * set the DNS server to the same address: ` set system name-server 10.0.17.2 `
 * Commit to the changes: ` commit `
@@ -61,6 +62,7 @@ Example shown of FWMGMT
 * save
 
 ### Configure fw01 for NAT Forwarding
+* Open the config terminal: ` conf `
 * Create a new NAT source rule and give it a description: ` set nat source rule 10 description _"NAT FROM DMZ to WAN"_ `
 * Assign the rule to an out-bound interface: ` set nat source rule 10 outbound-interface eth0 `
 * Give the rule a source: ` set nat source rule 10 source address 172.16.50.0/29 `
@@ -70,6 +72,10 @@ Example shown of FWMGMT
 
 ### Configure fw01 for DNS Forwarding
 * Open the config terminal: ` conf `
+* Set the DNS listening address: ` set service dns forwarding listen-address 172.16.50.2 `
+* Allow DNS forwarding: ` set service dns forwarding allow-from 172.16.50.0/29 `
+* Commit the changes: ` commit `
+* Save the changes: ` save `
 
 * conf
 * set service dns forwarding listen-on eth1
