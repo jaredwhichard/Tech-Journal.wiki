@@ -2,25 +2,50 @@
 Due to the structure of Enterprise Network & Security Controls centering around network configuration, I will approch this tech journal by going over individual systems along with their uses and examples of setup. This will be followed by a "Cheat Sheet" for assessments.</br> 
 `Are you using vCenter??? Did you set your Network Adapters???`
 
+## Ubuntu
+### In this course we use Ubuntu machines for standard Linux worstations
+
+## How to Use
+### Add a new user and give them sudo permissions
+* We need to be sudo to preform these actions open the terminal and enter `sudo -i`
+* Add a new user `adduser jared`
+* Give the user a password enter `passwd jared _badpassword_`
+* Make the user a sudo user `usermod -aG sudo jared`
+
+### Change the host name
+* Check the current hostname `hostctl`
+* Change the hostname `sudo hostnamectl set-hostname _rw01-jared_`
+
+### Configure your Network Settings
+* Open a gui from the terminal and edit your network settings using `nmtui`
+* **Make sure to set address with the subnet mask (typically /24), default gateway, and DNS server addresses properly**.
+* Make sure the connection is activated, if changes need to be made, deactivate then activate
+
+
+
 ## VYOS
 ### Description 
 VYOS is the system that we use for a Firewall. It is based on CentOS but operates separately, with unique commands and configuration methods. 
 
 ### Resources 
 
-## How to use
+### Set VYOS Hostname
+* Login to vyos terminal with the vyos account
+* Enter configure mode: ` conf `
+* Set the system host name: ` set system host-name _fw01-jared_ `
+* Commit the changes: ` commit `
+* Save the changes: ` save `
+* Logout and log back in to view the change ` exit `
+
 ### Set Interfaces
-* show interfaces
-* conf
+* Enter configure mode: ` conf `
+* View the current network interface settings: `show interfaces `
+* If eth0 is setup with DHCP delete it: ` del interfaces ethernet eth0 address dhcp `
 * set interface ethernet etho description SEC350-LAN
 * set interface ethernet eth1 description SEC350-MGMT
 * set interface ethernet eth0 address 172.16.150.3/24
 * set interface ethernet eth1 address 172.16.200.2/28
-### Set VYOS Hostname
-* conf
-* set system host-name fwmgmt-jared
-* commit
-* save
+
 ### Set the default gateway and DNS server.
 On fw01, the gateway to our network, gateway address and DNS server are set to the class WAN. On the Mgmt firewall they are set to the Gateway Firewall. </br> 
 Example shown of FWMGMT
