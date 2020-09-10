@@ -41,20 +41,36 @@ VYOS is the system that we use for a Firewall. It is based on CentOS but operate
 * Enter configure mode: ` conf `
 * View the current network interface settings: `show interfaces `
 * If eth0 is setup with DHCP delete it: ` del interfaces ethernet eth0 address dhcp `
-* set interface ethernet etho description SEC350-LAN
-* set interface ethernet eth1 description SEC350-MGMT
-* set interface ethernet eth0 address 172.16.150.3/24
-* set interface ethernet eth1 address 172.16.200.2/28
+* Set a description: ` set interface ethernet etho description SEC350-LAN `
+* Set a description: ` set interface ethernet eth1 description SEC350-MGMT `
+* Set the address, make sure to include subnet mask: ` set interface ethernet eth0 address 172.16.150.3/24 `
+* Set the address, make sure to include subnet mask: ` set interface ethernet eth1 address 172.16.200.2/28 `
 
 ### Set the default gateway and DNS server.
-On fw01, the gateway to our network, gateway address and DNS server are set to the class WAN. On the Mgmt firewall they are set to the Gateway Firewall. </br> 
+* Configure the default gateway, in this case fw01 uses the class WAN address as the gateway: ` set protocols static route 0.0.0.0/0 next-hop 10.0.17.2 `
+* set the DNS server to the same address: ` set system name-server 10.0.17.2 `
+* Commit to the changes: ` commit `
+* And save: ` save `
+
+On fw01, the gateway to our network, gateway address and DNS server are set to the class WAN 10.0.17.2, On the Mgmt firewall they are set to the Gateway Firewall. </br> 
 Example shown of FWMGMT
 * conf
 * set system gateway-address 172.16.150.2
 * set system name-server 172.16.150.2
 * commit
 * save
-### Configure DNS forwarding
+
+### Configure fw01 for NAT Forwarding
+* Create a new NAT source rule and give it a description: ` set nat source rule 10 description _"NAT FROM DMZ to WAN"_ `
+* Assign the rule to an out-bound interface: ` set nat source rule 10 outbound-interface eth0 `
+* Give the rule a source: ` set nat source rule 10 source address 172.16.50.0/29 `
+* Set the translation method ` set nat source rule 10 translation address masquerade `
+* Commit the changes: ` commit `
+* Save the changes: ` save `
+
+### Configure fw01 for DNS Forwarding
+* Open the config terminal: ` conf `
+
 * conf
 * set service dns forwarding listen-on eth1
 * commit
