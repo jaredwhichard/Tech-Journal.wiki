@@ -131,6 +131,18 @@ Linux utility open
 * passwd jared
   * This will allow you to enter your password twice, name it something catchy like: password1
 * usermod -aG wheel jared
+
+### Install and Configure httpd for  Web Services
+* Check if you already have httpd install on your system: ` systemctl status httpd `
+* If you don't have it, start by updating the local Apache package: ~ sudo yum update httpd `
+* Then install the Apache package: ` sudo yum install httpd `
+* Once the package is installed the local firewall needs to be changed in order to allow the service: ` sudo firewall-cmd --permanent --add-service=http `
+* Add a rule for https as well: ` susudo firewall-cmd --permanent --add-service=https `
+* Reload the local firewall to enact the changes: ` sudo firewall-cmd --reload `
+* Start the service: ` sudo systemctl start httpd `
+* Check to make sure that it is running smoothly: ` sudo systemctl status httpd `
+
+
 ### Disallow remote root login
 * vim /etc/ssh/sshd_config
   * Find the following ling #PermitRootLogin yes
