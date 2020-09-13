@@ -80,15 +80,16 @@ Make changes in the useradd config file that enables certain features without ex
 * Make a backup before messing about with PAM: ` cp /etc/pam.d/common-password /root/common-password.orig `
 * Edit this file: ` vi /etc/pam.d/common-password `
 * Create a new lines require extra complexities below the Password Requisite line:
-1. Minimum password length ` minlen=8 \ ` 
-2. Maximum login attempts ` maxrepeat=3 \ ` 
-3. Require at least one uppercase character ` ucredit=-1 \ ` 
-4. Require at least one lowercase character ` lcredit=1 \ ` 
-5. Require at least one digit ` dcredit=-1 ` 
-6. Require at least one special character ` ocredit=-1 \ `
-7. Look at password file for user and ensure that they have appropriate permissions: ` gecoscheck=1 \ `
-8. Ensure that the username isn't your password ` reject_username \ `
-9. Require root to follow the same password policy ` enforce_for_root `
+> 1. Minimum password length ` minlen=8 \ ` 
+> 2. Maximum login attempts ` maxrepeat=3 \ ` 
+> 3. Require at least one uppercase character ` ucredit=-1 \ ` 
+> 4. Require at least one lowercase character ` lcredit=1 \ ` 
+> 5. Require at least one digit ` dcredit=-1 ` 
+> 6. Require at least one special character ` ocredit=-1 \ `
+> 7. Look at password file for user and ensure that they have appropriate permissions: ` gecoscheck=1 \ `
+> 8. Ensure that the username isn't your password ` reject_username \ `
+> 9. Require root to follow the same password policy ` enforce_for_root \`
+* To check the complexities have been applied, try changing roots password to 1234: ` passwd `
 
 
 ### Extra Useful Tricks
