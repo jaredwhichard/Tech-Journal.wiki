@@ -63,8 +63,32 @@ Make changes in the useradd config file that enables certain features without ex
 * Since a security change was made, check to ensure that permissions were updated: `ls -ld /home/temp` the results should indicate rwx------ permissions
 * Check to see if the account will eventually become inactive: `chage -l temp`
 * If you do the same to the tempuser you will note that the account will not go inactive because it was created before the update to the useradd file:`chage -l tempuser`
-* Create an inactive date based on the 90 day default that has already been established using the -I flag: `chage -I 0 testuser`
+* Create an inactive date based on the 90 day default that has already been established using the -I flag: ` chage -I 0 testuser `
 * Check to see that the account will eventually become inactive: `chage -l testuser`
+
+## Password Hardening and SSH
+
+### Creating a Sign-in Alert
+* As a sudo user use a text editor to create an alert in the issue.net file: ` vi /etc/issue.net `
+* Then edit the sshd cofig file: ` vi /etc/issue.net `
+* And change the Banner variable to the newly created alert: ` Banner /etc/issue.net `
+* Now reload ssh because the config has been modified: ` /etc/init.d/ssh reload `
+* Test by logging into the regular user on the same computer ` ssh jared@localhost `
+
+### Configure Password Complexities
+* Download useful files, PAM plug-able authentication modals, cracklib tests password strength  ` sudo apt-get -y install libpam-pwquality cracklib-runtime `
+* Make a backup before messing about with PAM: ` cp /etc/pam.d/common-password /root/common-password.orig `
+* Edit this file: ` vi /etc/pam.d/common-password `
+* Create a new lines require extra complexities below the Password Requisite line:
+1. Minimum password length ` minlen=8 \ ` 
+2. Maximum login attempts ` maxrepeat=3 \ ` 
+3. Require at least one uppercase character ` ucredit=-1 \ ` 
+4. Require at least one lowercase character ` lcredit=1 \ ` 
+5. Require at least one digit ` dcredit=-1 ` 
+6. Require at least one special character ` ocredit=-1 \ `
+7. Look at password file for user and ensure that they have appropriate permissions: ` gecoscheck=1 \ `
+8. Ensure that the username isn't your password ` reject_username \ `
+9. Require root to follow the same password policy ` enforce_for_root `
 
 
 ### Extra Useful Tricks
