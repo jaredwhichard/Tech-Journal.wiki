@@ -106,7 +106,15 @@ Make changes in the useradd config file that enables certain features without ex
 * Reset the users failed logins: ` pam_tally2 -u jared --reset `
 * Check out the pam_tally options with: ~ pam_tally2 -h `
 
-
+### TCP Wrappers
+* Restricts access to some TCP connections
+* To preform a check, install the binutils module: ` apt install binutils `
+* Check that the program in question uses (ssh) libwrap: ` strings -a /usr/sbin/sshd | grep libwrap `
+* Open the hosts.allow file in your preferred text editor: ` vi /etc/hosts.allow `
+* Add the hosts that are allowed to access the system, include your IP: ` sshd: 192.168.1.2 192.168.100. 10.237.237.10 [::1] `
+* Open the hosts.deny file in your preferred text editor: ` vi /etc/hosts.deny `
+* Add the hosts that are not allowed to access the system, include your IP: ` ALL : ALL `
+* Search the logs for failed attempts: ` egrep -i "tally|broken|refused connect from" /var/log/auth.log `
 
 ### Extra Useful Tricks
 **Download nano for easier text editing.**
