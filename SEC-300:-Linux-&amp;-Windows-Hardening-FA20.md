@@ -90,6 +90,22 @@ Make changes in the useradd config file that enables certain features without ex
 > 8. Ensure that the username isn't your password ` reject_username \ `
 > 9. Require root to follow the same password policy ` enforce_for_root \`
 * To check the complexities have been applied, try changing roots password to 1234: ` passwd `
+* Then change roots password to champlain's 2020 password
+* Further evidence can be found in these logs: ` tail /var/log/auth.log ` 
+* Now reload ssh because the password settings have been modified: ` /etc/init.d/ssh reload `
+* Test by logging into the regular user on the same computer ` ssh jared@localhost `
+
+### Create Timed Lockout after Multiple Failed Login Attempts
+* Make a copy of the common-auth file as it is important and we will be editing it: ` cp /etc/pam.d/common-auth common-auth.orig `
+* Open the common-auth file in your preferred text editor: ` vi /etc/pam.d/common-auth `
+* Add a line with the following fields: ` auth required pam_tally2.so onerr=fail deny=5 unlock_time=600 audit `
+> Line Comment: PAM Tally for account lockouts- pam_tally2.so keeps track of the number of login attempts, onerr=fail mean to track failed attempts, deny=5 means deny login after 5 times, unlock_time indicates the time in seconds to block login, audit records the incident in logs
+* Since a security change was made, test by attempting to log in with the wron password 5 times: ` ssh jared@localhost ` 
+* Check the logs for a tally report: ` grep tally tail /var/log/auth.log `
+* Check the user for audited failed login: ` pam_tally2 -u jared `
+* Reset the users failed logins: ` pam_tally2 -u jared --reset `
+* Check out the pam_tally options with: ~ pam_tally2 -h `
+
 
 
 ### Extra Useful Tricks
