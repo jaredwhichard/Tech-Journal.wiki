@@ -116,6 +116,12 @@ Make changes in the useradd config file that enables certain features without ex
 * Add the hosts that are not allowed to access the system, include your IP: ` ALL : ALL `
 * Search the logs for failed attempts: ` egrep -i "tally|broken|refused connect from" /var/log/auth.log `
 
+## Linux Hardening
+
+### Customized the sudoers File
+* In order to edit this file you must elevate to root: ` sudo -i `
+* Then open the sudo file: ` vi sudo `
+
 ### Extra Useful Tricks
 **Download nano for easier text editing.**
 * `apt install nano`
