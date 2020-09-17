@@ -158,6 +158,18 @@ Linux utility open
 * Perform a test by openly reading the logs, on the logging server: ` tail -f /var/log/messages `
 * Send a message to the logging server from a client device: ` logger -t test TESTfromWEB01toLOG01 `
 
+## Configure Logging
+* Modify the rsyslog config file: ` vim /etc/rsyslog.conf `
+* Recomment the lines $ModLoad imudp, $UDPServerRun 514, $ModLoad imtcp, $InputTCPServerRun 514 
+* Navigate to the /etc/rsyslog file: ` cd /etc/rsyslog.d
+* Download a config file from the local dropbox: ` wget -c http://10.0.17.3/sec-350FA20/03-sec350.conf `
+* Restart the rsyslog service: ` systemctl restart rsyslog `
+* Send a message to the logging server from a client device: ` logger -t SEC350 Testing from Web01 to Log01 with Custom RsysLogconf `
+* on the lof server, check that the message arrived: ` ls -1R --color /var/log/remote-syslog/ `
+* Read the file that appeared, destination name will vary for each log: ` cat /var/log/remote-syslog/web01-jared/2020.09.17.SEC350.log `
+* Increase logging on web01 with authentication messages, add the following line to SEC350.conf with the address of your logger: `vi /etc/rsyslog.d/sec350.conf ` then ` authpriv.*    @172.16.50.5 `
+* Restart rsyslog on web01 since a conf change has been made: ` systemctl restart rsyslog `
+
 ### Disallow remote root login
 * vim /etc/ssh/sshd_config
   * Find the following ling #PermitRootLogin yes
