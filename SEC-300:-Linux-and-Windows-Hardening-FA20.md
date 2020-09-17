@@ -120,7 +120,39 @@ Make changes in the useradd config file that enables certain features without ex
 
 ### Customized the sudoers File
 * In order to edit this file you must elevate to root: ` sudo -i `
-* Then open the sudo file: ` vi sudo `
+* Then open the sudo file: ` visudo `
+* Check out the manual page: ` man sudoers `
+
+## Uncomplicated Firewall
+* Install the uncomplicated firewall: ` install apt ufw -y `
+* Check that it is inactive: ` ufw status `
+* Set the ufw to deny all incoming packets: ` ufw default deny incoming `
+* Since we're connecting remotely with ssh, we need to allow it before we turn the ufw on: ` ufw allow 22 `
+* Now that we won't be instantly kicked out, turn on the firewall: ` ufw enable `
+* Check to make sure that it is now active and the rule should be added: ` ufw status `  
+* Add a rule to allow incoming from port 80: ` ufw allow 80 `
+* Deny a specific IP address from accessing the host: ` ufw deny from 192.168.6.70 to any `
+* Check to make sure that the new rules are added: ` ufw status ` 
+
+## Fail2Ban
+* Install Fail2Ban, a program that helps to reduce the risk of brute force attacks: ` apt install fail2ban ` 
+* Edit the fail2ban jail configuration file using the prefered text editor: ` vi /etc/fail2ban/jail.d/defaults-debian.conf `
+* Add the following lines to include new default rules to ban users with too many failed login attempts for 10 minutes, and add an IP to a whitelist that won't be banned (your IP):
+> [DEFAULT]
+> bantime = 10m
+> ignoreip = 10.237.237.118
+> [apache-auth]
+* Then reload the service: ` systemctl reload fail2ban `
+
+## Ensure Users are Properly Secured
+* Check the /ect/Shadow file for an overview of accounts and hashed passwords. * means no password, ! means login is restricted: ` less /etc/shadow `
+* Use awk to read through the /etc/shadow file, and print accounts that don't have a second field where the password should be: ` awk -F: '( $2 == "" ) { print } ' /etc/shadow `
+💡 This command should **NOT** return anything, this means that a user can login to the system without a password, a good sign of a breach.
+* Check for users with a user ID of zero, root should be the only user: ` awk -F: '( $3 == "0" ) { print } ' /etc/shadow `
+* Show the enabled services on your system: ` systemctl list-unit-files --type=service |grep enabled `
+* List all open tcp and udp sockets: ` ss -tulpn `
+* ` lsof -i -n `
+* These commands can be included in a simple script [secCheck](https://github.com/jaredwhichard/Tech-Journal/blob/master/secCheck.bash)
 
 ### Extra Useful Tricks
 **Download nano for easier text editing.**
