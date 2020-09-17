@@ -170,6 +170,9 @@ Linux utility open
 * Increase logging on web01 with authentication messages, add the following line to SEC350.conf with the address of your logger: `vi /etc/rsyslog.d/sec350.conf ` then ` authpriv.*    @172.16.50.5 `
 * Restart rsyslog on web01 since a conf change has been made: ` systemctl restart rsyslog `
 
+### Install Tree
+* Super simple visualization tool: ` yum install tree -y `
+
 ### Disallow remote root login
 * vim /etc/ssh/sshd_config
   * Find the following ling #PermitRootLogin yes
