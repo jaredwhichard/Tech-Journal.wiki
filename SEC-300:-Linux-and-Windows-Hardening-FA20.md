@@ -154,6 +154,14 @@ Make changes in the useradd config file that enables certain features without ex
 * ` lsof -i -n `
 * These commands can be included in a simple script [secCheck](https://github.com/jaredwhichard/Tech-Journal/blob/master/secCheck.bash)
 
+### Install & Configure Logwatch
+Logwatch is a log management tool that parses and analyzes event logs, categorizing them into a more readable format.
+* Install logwatch: ` apt install -y logwatch `
+* When logwatch is installing a scary pink interface will open for Postfix Configuration, for this use select Satellite system
+* System mail name: jared-whichard-cont
+* SMTP relay host: dime.champlain.edu
+* The configuration file can be found at /etc/postfix/main.cf
+
 ### Extra Useful Tricks
 **Download nano for easier text editing.**
 * `apt install nano`
