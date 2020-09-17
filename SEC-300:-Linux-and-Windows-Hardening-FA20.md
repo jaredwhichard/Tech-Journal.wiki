@@ -58,7 +58,7 @@ Make changes in the useradd config file that enables certain features without ex
 * Test the change by creating a new user (Make sure to use the -m flag which creates the users home directory): `useradd -m -d /home/temp temp`
   * If you forget to use the -m flag the first time, create it like so: `useradd -m /temp`
 * View the users default shell: `tail etc/passwd`
-* Check that the users home directory exists: `ls -ls /home/temp`
+* Check that the users home directory exists: `ls -ld /home/temp`
 * Increase the permissions for your temp: `chmod 700 /home/temp/`
 * Since a security change was made, check to ensure that permissions were updated: `ls -ld /home/temp` the results should indicate rwx------ permissions
 * Check to see if the account will eventually become inactive: `chage -l temp`
