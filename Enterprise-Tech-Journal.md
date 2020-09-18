@@ -119,6 +119,18 @@ set protocol static route (source IP/cidr) next-hop (dest IP)
 * set firewall name LAN-to-DMZ rule 20 protocol tcp
 * set firewall name LAN-to-DMZ rule 20 description “Connection to the Proxy”
 
+### Change the password for the default vyos account
+* As usual, enter config mode: ` configure `
+* Set the password, the last field is the password in plaintext: ` set system login user vyos authentication plaintext-password badpassword123 `
+Commit
+Save
+
+### Make a new User
+` set system login user jared full-name "Jared Whichard" `
+` set system login user jared authentication plaintext-password badpassword123 `
+
+
+
 ***
 ## CentOS
 ### Description 
