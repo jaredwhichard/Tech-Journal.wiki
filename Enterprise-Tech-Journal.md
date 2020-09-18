@@ -126,8 +126,9 @@ Commit
 Save
 
 ### Make a new User
-` set system login user jared full-name "Jared Whichard" `
-` set system login user jared authentication plaintext-password badpassword123 `
+* ` set system login user jared full-name "Jared Whichard" `
+* ` set system login user jared authentication plaintext-password badpassword123 `
+* ` set system login user jared level admin `
 
 
 
