@@ -145,6 +145,13 @@ Linux utility open
   * This will allow you to enter your password twice, name it something catchy like: password1
 * usermod -aG wheel jared
 
+### Set the timezone to UTC
+* First, check the current timezone: ` date `
+* If you are not already on UTC: ` sudo timedatectl set-timezone UTC `
+* Now the device should be on UTC: ` date `
+* If you have a service like rsyslog running that activly uses system time, make sure to restart it: ` sudo systemctl restart rsyslog `
+
+
 ### Install and Configure httpd for  Web Services
 * Check if you already have httpd install on your system: ` systemctl status httpd `
 * If you don't have it, start by updating the local Apache package: ~ sudo yum update httpd `
@@ -212,6 +219,10 @@ Check Functionality with:
 ### (Task)
 ***
 ## Cheat Sheet
+To read RSA logins, on FW
+` set system syslof host 172.16.50.5 facility auth level info `
+and edit the file /etc/ssh/sshd_config changing the log level to VERBOSE
+
 Add a CentOS 7 Privileged user
 adduser jared
 passwd jared
