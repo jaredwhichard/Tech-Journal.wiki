@@ -162,10 +162,79 @@ Logwatch is a log management tool that parses and analyzes event logs, categoriz
 * SMTP relay host: dime.champlain.edu
 * The configuration file can be found at /etc/postfix/main.cf
 
+# Week 3 Windows Hardening
+### Change a user password in command line
+* Open an administrative command prompt and replace sys140 with the user you want to change: ` net user sys140 * ` 
+
+### Harden Password Policies
+* Open in an admin command prompt.
+* View the current password policies: ` net accounts `
+* Open a security policy GUI editor from the search bar: ` local security policy `
+* Go to "Account Policies > Password Policy" to edit the password policies.
+* Some more secure settings would be:
+> Enforce Password History: 24
+> Maximum Password Age: 180
+> Minimum Password Age: 14
+> Minimum Password Length: 12
+> Password must meet complexity requirements: Enabled
+> Store Password using reversible encryption: Disable
+💡 To encourage the use of passphrasses, you could disable complexity requirements but increase the minimum password lenght!
+* Check the changes: ` net accounts `
+
+### Harden the Lockout Policies
+* Open a security policy GUI editor from the search bar: ` local security policy `
+* Go to "Account Policies > Account Lockout Policy" 
+* In order to begin making changes, first enable an Account Lockout Threshold, perhaps 5 failed attempts
+* Some more secure settings would be:
+> Account Lockout Duration: 15 Minutes
+> Account Lockout Threshold: 5 invalid logon attempts
+> Reset Account Counter After: 15 Minutes
+* Check the changes: ` net accounts `
+
+### Improve the Audit Policy
+* Open a security policy GUI editor from the search bar: ` local security policy `
+* Go to "Local Policies > Audit Policy" 
+* Some more secure settings would be:
+> Audit logon events: Success, Failure
+> Audit account logon events: Success, Failure
+> Audit account management: Success, Failure
+> Audit privilege use: Success, Failure
+> Audit policy use: Success, Failure
+* You might want to create SEM (Security Event Monitor) alerts if many events are audited 
+💡 To learn more about policy details, select the policy then Explain
+
+## Set some Security Options
+* Open a security policy GUI editor from the search bar: ` local security policy `
+* Go to "Local Policies > Security Options" 
+* Some more secure settings would be:
+> Interactive logon: Do not require CTRL+ALT+DEL: undefined
+> Interactive Logon: Don't display username at sign-in: Enabled
+> Interactive Logon: Prompt user to change password before expiration: 7
+> Interactive Logon: Message title for users attempting to logon: !!!SECURITY WARNING!!!
+> Interactive Logon: Message text for users attempting to logon: You are accessing a secure system
+> Accounts: Rename administrator account: Captain
+> Accounts: Rename guest account: Crew
+* After these changes, restart the system 
+💡 Read the Explain section to understand the changes made
+
+### Manage anti-virus
+* Go to the start bar and search: "windows security"
+* Then virus & threat protection > Manage settings
+* Ensure default settings are enabled
+* You might want to disable Automatic sample submission
+
+### Set-up Ransomware Protection on Windows 10 Enterprise
+* Go to virus & threat protection > Manage settings
+* Then manage "Controlled folder access"
+* Turn the service on
+* Open the protected folders, this shows which folders are protected, you can also add more protected files from here
+ 
+
 ### Extra Useful Tricks
-**Download nano for easier text editing.**
+** Download nano for "easier" text editing.**
 * `apt install nano`
 
 **Simple way to delete a user.**
 * First, check your users: `ls /home`
 * Then delete the chosen user: `deluser --remove-home jared`
+
