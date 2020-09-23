@@ -210,14 +210,21 @@ Check Functionality with:
 * sudo systemctl status squid
 * firewall-cmd --list-all
 ***
-## (OS)
+## Windows 10
 ### Description 
-
+Typical user workstation
 ### Resources 
 
 ## How to use
-### (Task)
+### Add an admin user
+Start > Settings > Accounts, then select Family & other users.
+### Change the Host Name
+
+### Configure the Network Settings
+💡 For some environments, make sure to click Yes to allow the PC to be discoverable. This will allow the system to be pinged.
+
 ***
+
 ## Cheat Sheet
 To read RSA logins, on FW
 ` set system syslof host 172.16.50.5 facility auth level info `
