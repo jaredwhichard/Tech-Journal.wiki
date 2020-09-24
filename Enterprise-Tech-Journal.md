@@ -6,7 +6,7 @@ Due to the structure of Enterprise Network & Security Controls centering around 
 # Ubuntu
 ### In this course we use Ubuntu machines for standard Linux worstations
 
-## How to Use
+## "How To" Guides
 ### Add a new user and give them sudo permissions
 * We need to be sudo to preform these actions open the terminal and enter `sudo -i`
 * Add a new user `adduser jared`
@@ -30,6 +30,9 @@ VYOS is the system that we use for a Firewall. It is based on CentOS but operate
 
 ### Resources 
 There aren't a ton of resources for VYOS but the most complete one is the [VYOS User Guide](https://wiki.vyos.net/wiki/User_Guide) Note this document isn't always kept up to date, but it should provide the foundation for most operations. 
+
+## "How To" Guides
+
 ### Set VYOS Hostname
 * Login to vyos terminal with the vyos account
 * Enter configure mode: ` conf `
@@ -134,12 +137,12 @@ Save
 
 
 ***
-## CentOS
+# CentOS
 ### Description 
 Linux utility open 
 ### Resources 
 
-## How to use
+## "How To" Guides
 ### Add a privileged user from root. Important to has a named user account.
 * adduser jared
 * passwd jared
@@ -216,7 +219,7 @@ Check Functionality with:
 Typical user workstation
 ### Resources 
 
-## How to use
+## "How To" Guides
 ### Add an admin user
 Start > Settings > Accounts, then select Family & other users.
 ### Change the Host Name
