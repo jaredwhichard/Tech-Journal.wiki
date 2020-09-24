@@ -6,4 +6,6 @@ Students will examine network-based threats whether originating from the Interne
 
 ***
 ## [[Enterprise Tech Journal]]
+### This section includes walkthroughs for common processes preformed in class, along with some very specific examples.
 ## [[Enterprise Trouble Shooting]]
+### This section covers some common troubleshooting methods I've found in order to identify issues in the enviorment.
