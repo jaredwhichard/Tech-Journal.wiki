@@ -29,7 +29,7 @@ Due to the structure of Enterprise Network & Security Controls centering around 
 VYOS is the system that we use for a Firewall. It is based on CentOS but operates separately, with unique commands and configuration methods. 
 
 ### Resources 
-
+There aren't a ton of resources for VYOS but the most complete one is the [VYOS User Guide](https://wiki.vyos.net/wiki/User_Guide) Note this document isn't always kept up to date, but it should provide the foundation for most operations. 
 ### Set VYOS Hostname
 * Login to vyos terminal with the vyos account
 * Enter configure mode: ` conf `
