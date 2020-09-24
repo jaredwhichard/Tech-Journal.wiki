@@ -1,4 +1,5 @@
-# Enterprise is Hard
+# Jared's SEC-350 Tech Journal
+## Enterprise is Hard, maybe this will help?
 Due to the structure of Enterprise Network & Security Controls centering around network configuration, I will approch this tech journal by going over individual systems along with their uses and examples of setup. This will be followed by a "Cheat Sheet" for assessments.
 <br> 
 💡 `Are you using vCenter??? Did you set your Network Adapters???`
@@ -218,18 +219,57 @@ Check Functionality with:
 ### Description 
 Typical user workstation
 ### Resources 
+You can find some information on the [Microsoft Support Page](https://support.microsoft.com/en-us/hub/4338813/windows-help?os=windows-10) for Windows 10
 
 ## "How To" Guides
-### Add an admin user
-Start > Settings > Accounts, then select Family & other users.
+### Add Users
+* Start > Settings > Accounts, then select Family & other users.
+* Select "Add someone else to this PC"
+* Enter the new users information, you'll need to create a username, password, and create 3 security questions
+* Then continue to create the user.
+* To make that user an admin, at the same location as before, select the account that you'd like to change.
+* Under account type, select "Administrator" then select Ok to apply the change.
+* Now you can sign in with your new Admin account.
+
 ### Change the Host Name
+* Start > Settings > System > About
+* Select "Rename this PC"
+* Type in the new device name "wks01-jared" then select Next
+* This change will require your device to restart in order to enact that changes.
 
 ### Configure the Network Settings
 💡 For some environments, make sure to click Yes to allow the PC to be discoverable. This will allow the system to be pinged.
+* Start > Control Panel > Network and Internet > Network Sharing Center
+* Select the Ethernet connection
+* Select Properties
+* Select Internet Protocol Version 4 (TCP/IPv4)
+* Then assign the address manually
+* Select Ok to apply settings
+💡 If using vCenter, make sure that your device is on the appropriate network, and that your firewall is configured.
 
 ***
 
 ## Cheat Sheet
+
+### fw01 - LAN Configuration
+In this walkthrough we will be making new NAT source and DNS rules to create the LAN network. ` Completed for the Segmentation 1 Lab ` 
+* On FW01 open the config terminal: ` conf `
+* Create a new NAT source rule and give it a description: ` set nat source rule 15 description "NAT FROM LAN to WAN" `
+* Check to see which interface you've designated to be the the LAN network: ` show interfaces `
+* Assign the rule to an out-bound interface: ` set nat source rule 15 outbound-interface eth2 `
+* Give the rule a source: ` set nat source rule 15 source address 172.16.150.0/24 `
+* Set the translation method ` set nat source rule 15 translation address masquerade `
+* Allow DNS forwarding: ` set service dns forwarding allow-from 172.16.150.0/24 `
+* Commit the changes: ` commit `
+* Save the changes: ` save `
+
+* conf
+* set service dns forwarding listen-on eth1
+* commit
+* save
+
+
+
 To read RSA logins, on FW
 ` set system syslof host 172.16.50.5 facility auth level info `
 and edit the file /etc/ssh/sshd_config changing the log level to VERBOSE
