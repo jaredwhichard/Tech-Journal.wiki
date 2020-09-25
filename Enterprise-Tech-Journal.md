@@ -82,10 +82,15 @@ Example shown of FWMGMT
 * Commit the changes: ` commit `
 * Save the changes: ` save `
 
-* conf
-* set service dns forwarding listen-on eth1
-* commit
-* save
+### Send Logs to a Logging Server
+* Open the config terminal: ` conf `
+* Set a destination for logs to be sent to: ` set system host 172.16.200.10 facility authpriv level info `
+* Commit the changes: ` commit `
+* Save the changes: ` save `
+
+### How to set a Static Route
+* Useful for geting packets through networks: ` set protocol static route (source IP/cidr) next-hop (dest IP) `
+
 ### Configuring fw-MGMT for NAT and DNS Forwarding on fw-MGMT
 * configure
 * set nat source rule 10 description “NAT FROM MGMT to LAN”
@@ -116,7 +121,8 @@ set zone-policy zone (Zone Name, e.g. MGMT) interface (interface name e.g. eth1)
 * show zone
 
 ### How to set a Static Route
-set protocol static route (source IP/cidr) next-hop (dest IP)
+* Useful for geting packets through networks: ` set protocol static route (source IP/cidr) next-hop (dest IP) `
+
 ### Set a Proxy Rule
 * set firewall name LAN-to-DMZ rule 20 action accept
 * set firewall name LAN-to-DMZ rule 20 destination address 172.16.50.4
@@ -280,8 +286,8 @@ In this walkthrough we will be making new NAT source and DNS rules to create the
 * Set a description: ` set interface ethernet eth1 description SEC350-MGMT `
 * Set the address, make sure to include subnet mask: ` set interface ethernet eth0 address 172.16.150.3/24 `
 * Set the address, make sure to include subnet mask: ` set interface ethernet eth1 address 172.16.200.2/28 `
-* Configure the default gateway: ` set protocols static route 0.0.0.0/0 next-hop 10.0.17.2 `
-* Set the DNS server to the same address: ` set system name-server 10.0.17.2 `
+* Configure the default gateway: ` set protocols static route 0.0.0.0/0 next-hop 172.16.150.2 `
+* Set the DNS server to the same address: ` set system name-server 172.16.150.2 `
 * Commit to the changes: ` commit `
 * And save: ` save `
 
@@ -296,8 +302,11 @@ In this walkthrough we will be making new NAT source and DNS rules to create the
 * Assign the rule to an out-bound interface: ` set nat source rule 10 outbound-interface eth0 `
 * Give the rule a source: ` set nat source rule 10 source address 172.16.200.0/28 `
 * Set the translation method: ` set nat source rule 10 translation address masquerade `
-* Set the DNS listening address: ` set service dns forwarding listen-address 172.16.150.2 `
+* Set the DNS listening address: ` set service dns forwarding listen-address 172.16.200.2 `
 * Allow DNS forwarding: ` set service dns forwarding allow-from 172.16.200.0/28 `
+
+### fw01 Static Route
+* On fw01 set a route from the mgmt network to LAN: ` set protocol static route 172.16.200.0/28 next-hop 172.16.150.3
 
 To read RSA logins, on FW
 ` set system syslof host 172.16.50.5 facility auth level info `
