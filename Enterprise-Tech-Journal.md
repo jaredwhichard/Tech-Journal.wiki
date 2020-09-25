@@ -270,7 +270,34 @@ In this walkthrough we will be making new NAT source and DNS rules to create the
 * commit
 * save
 
+### fw-mgmt
+* Login to vyos terminal with the vyos account
+* Enter configure mode: ` conf `
+* Set the system host name: ` set system host-name fw-mgmt-jared `
+* View the current network interface settings: `show interfaces `
+* If eth0 is setup with DHCP delete it: ` del interfaces ethernet eth0 address dhcp `
+* Set a description: ` set interface ethernet etho description SEC350-LAN `
+* Set a description: ` set interface ethernet eth1 description SEC350-MGMT `
+* Set the address, make sure to include subnet mask: ` set interface ethernet eth0 address 172.16.150.3/24 `
+* Set the address, make sure to include subnet mask: ` set interface ethernet eth1 address 172.16.200.2/28 `
+* Configure the default gateway: ` set protocols static route 0.0.0.0/0 next-hop 10.0.17.2 `
+* Set the DNS server to the same address: ` set system name-server 10.0.17.2 `
+* Commit to the changes: ` commit `
+* And save: ` save `
 
+### log01
+* On log01 open NMTUI and change the Address to 172.200.10/28, and Gateway and DNS to 172.16.200.2
+* The log01 LAN address has been used to config web01 and fw01 and they need to be updated to the need network location
+* On web01 change the address to the new address: ` sudo vi /etc/rsyslog.d/sec350.conf `
+* On fw01 change the syslog in config mode: ` set system syslog host 172.16.200.10 facility authpriv level info `
+
+### fw-mgmt NAT and DNS configuration
+* Create a new NAT source rule and give it a description: ` set nat source rule 10 description “NAT FROM MGMT to LAN” `
+* Assign the rule to an out-bound interface: ` set nat source rule 10 outbound-interface eth0 `
+* Give the rule a source: ` set nat source rule 10 source address 172.16.200.0/28 `
+* Set the translation method: ` set nat source rule 10 translation address masquerade `
+* Set the DNS listening address: ` set service dns forwarding listen-address 172.16.150.2 `
+* Allow DNS forwarding: ` set service dns forwarding allow-from 172.16.200.0/28 `
 
 To read RSA logins, on FW
 ` set system syslof host 172.16.50.5 facility auth level info `
