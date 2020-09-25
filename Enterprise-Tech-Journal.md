@@ -256,7 +256,7 @@ In this walkthrough we will be making new NAT source and DNS rules to create the
 * On FW01 open the config terminal: ` conf `
 * Create a new NAT source rule and give it a description: ` set nat source rule 15 description "NAT FROM LAN to WAN" `
 * Check to see which interface you've designated to be the the LAN network: ` show interfaces `
-* Assign the rule to an out-bound interface: ` set nat source rule 15 outbound-interface eth2 `
+* Assign the rule to an out-bound interface: ` set nat source rule 15 outbound-interface eth0 `
 * Give the rule a source: ` set nat source rule 15 source address 172.16.150.0/24 `
 * Set the translation method ` set nat source rule 15 translation address masquerade `
 * Allow DNS forwarding: ` set service dns forwarding allow-from 172.16.150.0/24 `
