@@ -260,9 +260,11 @@ In this walkthrough we will be making new NAT source and DNS rules to create the
 * Give the rule a source: ` set nat source rule 15 source address 172.16.150.0/24 `
 * Set the translation method ` set nat source rule 15 translation address masquerade `
 * Allow DNS forwarding: ` set service dns forwarding allow-from 172.16.150.0/24 `
+* Set the address that the LAN will use for DNS: ` set service dns forwarding listen-address 172.150.2 `
 * Commit the changes: ` commit `
+* Check that the rule looks to be configured correctly: ` show nat source rule `
 * Save the changes: ` save `
-
+<br>
 * conf
 * set service dns forwarding listen-on eth1
 * commit
