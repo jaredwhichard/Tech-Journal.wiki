@@ -58,7 +58,7 @@ There aren't a ton of resources for VYOS but the most complete one is the [VYOS 
 * Commit to the changes: ` commit `
 * And save: ` save `
 
-On fw01, the gateway to our network, gateway address and DNS server are set to the class WAN 10.0.17.2, On the Mgmt firewall they are set to the Gateway Firewall. </br> 
+On fw01, the gateway to our network, gateway address and DNS server are set to the class WAN 10.0.17.2, On the Mgmt firewall they are set to the Gateway Firewall. <br> 
 Example shown of FWMGMT
 * conf
 * set system gateway-address 172.16.150.2
@@ -88,21 +88,13 @@ Example shown of FWMGMT
 * Commit the changes: ` commit `
 * Save the changes: ` save `
 
-### How to set a Static Route
-* Useful for geting packets through networks: ` set protocol static route (source IP/cidr) next-hop (dest IP) `
+### Set a Static Route
+* Useful for getting packets through networks: ` set protocol static route (source IP/cidr) next-hop (dest IP) `
 
-### Configuring fw-MGMT for NAT and DNS Forwarding on fw-MGMT
-* configure
-* set nat source rule 10 description “NAT FROM MGMT to LAN”
-* set nat source rule 10 outbound-interface eth0
-* set nat source rule 10 source address 172.16.200.0/28
-* set nat source rule 10 translation address masquerade
-* commit
-* save
-### Create a new zone
-* Create and link firewall zones to interfaces
-  * set zone-policy zone `(Zone Name, e.g. LAN)` interface `(interface name e.g. eth0)`
-set zone-policy zone (Zone Name, e.g. MGMT) interface (interface name e.g. eth1)
+
+
+### Create a New Firewall Zone
+* Create and link firewall zones to interfaces: ` set zone-policy zone `(Zone Name, e.g. LAN)` interface `(interface name e.g. eth0)` `
 * Set simple Firewall rules
   * set firewall name `(Firewall, e.g. MGMT-to-LAN)` default-action drop
   * set firewall name `(Firewall, e.g. MGMT-to-LAN)` enable-default-log
@@ -304,10 +296,48 @@ In this walkthrough we will be making new NAT source and DNS rules to create the
 * Set the translation method: ` set nat source rule 10 translation address masquerade `
 * Set the DNS listening address: ` set service dns forwarding listen-address 172.16.200.2 `
 * Allow DNS forwarding: ` set service dns forwarding allow-from 172.16.200.0/28 `
+* Commit to the changes: ` commit `
+* And save: ` save `
 
 ### fw01 Static Route
 * On fw01 set a route from the mgmt network to LAN: ` set protocol static route 172.16.200.0/28 next-hop 172.16.150.3
 
+### Configure fw01
+* Test connectivity
+> On rw01 ` ping 172.16.50.3 `
+> On web01 ` ping 172.16.150.50 ` then ` ping 172.16.200.10 `
+> On log01 `ping 172.16.150.50 ` then `ping 172.16.50.3 `
+* All of these need to work, then set zones on fw01 for each interface
+* Enter configure mode: ` conf `
+* Set WAN zone: ` set zone-policy zone WAN interface eth0 `
+* Set DMZ zone: ` set zone-policy zone DMZ interface eth1 `
+* Set LAN zone: ` set zone-policy zone LAN interface eth2 `
+* Commit to the changes: ` commit `
+* And save: ` save `
+
+### WAN and DMZ
+* On fw01, enter configure mode: ` conf `
+* Create associated Firewalls
+  * This firewall will impact traffic that travels from the WAN zone to the DMZ zone: <br> ` set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ `
+  * This firewall will impact traffic the opposite way, from the DMZ zone to the WAN zone: <br> ` set zone-policy zone WAN from DMZ firewall name DMZ-to-WAN `
+* Set the firewall to drop all packets by default from the WAN to the DMZ: ` set firewall name WAN-to-DMZ default-action drop `
+* Set the firewall to log all packets from the WAN to the DMZ:` set firewall name WAN-to-DMZ enable-default-log `
+* Set the opposite firewall to drop as well: ` set firewall name DMZ-to-WAN default-action drop `
+* Set the opposite firewall to log as well: ` set firewall name DMZ-to-WAN enable-default-log `
+* Commit to the changes: ` commit `
+* And save: ` save `
+* Create logs by trying to connect to web01 from RW01: wget http://172.16.50.3/
+* Then check the logs on fw01: ` tail /var/log/messages `
+
+
+### Configuring fw-MGMT for NAT and DNS Forwarding on fw-MGMT
+* configure
+* set nat source rule 10 description “NAT FROM MGMT to LAN”
+* set nat source rule 10 outbound-interface eth0
+* set nat source rule 10 source address 172.16.200.0/28
+* set nat source rule 10 translation address masquerade
+* commit
+* save
 To read RSA logins, on FW
 ` set system syslof host 172.16.50.5 facility auth level info `
 and edit the file /etc/ssh/sshd_config changing the log level to VERBOSE
