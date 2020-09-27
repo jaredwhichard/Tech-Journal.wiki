@@ -116,6 +116,8 @@ Make changes in the useradd config file that enables certain features without ex
 * Add the hosts that are not allowed to access the system, include your IP: ` ALL : ALL `
 * Search the logs for failed attempts: ` egrep -i "tally|broken|refused connect from" /var/log/auth.log `
 
+***
+
 ## Linux Hardening
 
 ### Customized the sudoers File
@@ -161,6 +163,10 @@ Logwatch is a log management tool that parses and analyzes event logs, categoriz
 * System mail name: jared-whichard-cont
 * SMTP relay host: dime.champlain.edu
 * The configuration file can be found at /etc/postfix/main.cf
+
+
+***
+
 
 # Week 3 Windows Hardening
 ### Change a user password in command line
@@ -228,10 +234,106 @@ Logwatch is a log management tool that parses and analyzes event logs, categoriz
 * Then manage "Controlled folder access"
 * Turn the service on
 * Open the protected folders, this shows which folders are protected, you can also add more protected files from here
+
+
+***
+ 
+** Week 4- Windows Application Whitelisting
+This week we are configuring a type of Application policy called application whitelisting. Application whitelisting allows the network administrator to restrict which applications can run on the network. Certain versions of Windows ship with a whitelisting program called AppLocker
+
+*** Start Auditing Applications with AppLocker
+* We have an enterprise version of Windows in our test environment and we will use that device.
+* AppLocker is configured as a local security policy in this case, but it also makes sence to configure it for an Active Directory setup.
+* Go to ` Start ` and search: _ Local Security Policy _ 
+* Once in the Local Security Policy menu, select: ` Application Control Policies > AppLocker `
+* We are going to Audit all application downloads or executions, whitelist restriction requires thorough planning. Select: ` Configure Rule Enforcement `
+* Then check ` Configured ` of the following rule collections:
+> Executable Rules
+  > Audit Only
+> Windows Installer Rules
+  > Audit Only
+> Script Rules
+  > Audit Only
+> Packaged app Rules
+  > Audit Only
+> Advanced
+  > Enable the DLL rule collection
+* Then ` Apply `
+
+*** Create Control Rules
+* Under AppLocker, select: ` Executable Rules `
+* The defaults provide a good starting point, they allow most critical executables to function, allow admins to make changes, and allow Windows files to run. Right click and select: ` Create Default Rules `
+* Got to Windows installer Rules, right click and select: ` Create Default Rules `
+* Got to Script Rules, right click and select: ` Create Default Rules `
+* Got to DLL Rules, right click and select: ` Create Default Rules `
+
+*** Enable the Application Identity Service
+In order for AppLocker to function properly, there needs to be a way to identify App execution, to do this we need to use the Application Identity Service.
+* Go to ` Start ` and search: _ Services _ run as administrator
+* Find the Application Identity Service, right click and select: ` Start `
+* Now we need to force the service to run automatically, open a command prompt as an administrator and enter: ` sc config appidsvc start=auto `
+
+*** Check Logged Events
+AppLocker is now configured to log application events, and is creating them in Event Logger
+* Go to ` Start ` and search: _ Event Viewer _
+* To see AppLocker events go to: ` Applications and Services > Microsoft > Windows > AppLocker `
+* We are collecting way too many DLL logs, so lets stop monitoring them
+* Go to ` Start ` and search: _ Local Security Policy _ 
+* Once in the Local Security Policy menu, select: ` Application Control Policies > AppLocker > DLL Rules `
+* Delete all o the default rules that we created: _ctrl + a,  del_
+* Back at the Event Viewer: ` Applications and Services > Microsoft > Windows > AppLocker EXE and DLL `
+* Clear the over loaded logs by right clicking and selecting: ` clear logs `
+
+*** Start Enforce Application Restrictions
+* Go to ` Start ` and search: _ Local Security Policy _ 
+* Once in the Local Security Policy menu, select: ` Application Control Policies > AppLocker `
+* We are going to Audit all application downloads or executions, whitelist restriction requires thorough planning. Select: ` Configure Rule Enforcement `
+* Then change Audit to Enforce Rules on the following rule collections:
+> Executable Rules
+  > Enforce Rules
+> Windows Installer Rules
+  > Enforce Rules
+> Script Rules
+  > Enforce Rules
+> Packaged app Rules
+  > Enforce Rules
+> Disable DLL
+* Then ` Apply `
+* Got to Packaged app Rules, right click and create deafults. Without this, users won't even be able to use the start menu.
+* Restart the device to enable the policy change
+
+*** Create a basic/regular Windows User
+* Open a command prompt with admin zone and enter: ` net user newuser * /ADD `
+
+*** Create a Less Restricted Zone
+With the current policies, regular users are unable to download and execute applications. We are going to test this, then create a designated area where that can execute applications.
+* Log in as a regular User and download a program
+* Attempt to launch the program, you should be restricted
+* Create a new file in the Downloads called ` Apps `
+* Move the recently downloaded program here
+* Log back into the administrator account
+* Go to ` Start ` and search: _ Local Security Policy _ 
+* Once in the Local Security Policy menu, select: ` Application Control Policies > AppLocker `
+* Create a new Executable Rule by right-clicking ` Executable Rules ` and selecting Create New Rule...
+Rule Aspects:
+> Permissions
+  > Allow - Everyone
+> Conditions
+  > Path
+    > C:\Users\*\Downloads\Apps\* (The * allow all users to apply, and all sub folders)
+  > Exceptions - None
+> Name
+  > Allow users to execute Programs from Designated location
+* Then ` Create ` the Rule
+* Logging into the regular user account again, you should be able to execute the program from the designated location
+
+
+
  
 
+
 ### Extra Useful Tricks
-** Download nano for "easier" text editing.**
+** Download nano on linux for "easier" text editing.**
 * `apt install nano`
 
 **Simple way to delete a user.**
