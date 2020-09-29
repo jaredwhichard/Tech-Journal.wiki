@@ -148,7 +148,7 @@ Make changes in the useradd config file that enables certain features without ex
 
 ## Ensure Users are Properly Secured
 * Check the /ect/Shadow file for an overview of accounts and hashed passwords. * means no password, ! means login is restricted: ` less /etc/shadow `
-* Use awk to read through the /etc/shadow file, and print accounts that don't have a second field where the password should be: ` awk -F: '( $2 == "" ) { print } ' /etc/shadow `
+* Use awk to read through the /etc/shadow file, and print accounts that don't have a second field where the password should be: ` awk -F: '( $2 == "" ) { print } ' /etc/shadow ` <br>
 💡 This command should **NOT** return anything, this means that a user can login to the system without a password, a good sign of a breach.
 * Check for users with a user ID of zero, root should be the only user: ` awk -F: '( $3 == "0" ) { print } ' /etc/shadow `
 * Show the enabled services on your system: ` systemctl list-unit-files --type=service |grep enabled `
