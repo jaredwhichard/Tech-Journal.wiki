@@ -1,1 +1,1 @@
-![Tech Journal Footer](https://user-images.githubusercontent.com/47866693/94946601-61ff3a00-04aa-11eb-9080-f1df043206a8.png)
+[![Tech Journal Footer](https://user-images.githubusercontent.com/47866693/94946601-61ff3a00-04aa-11eb-9080-f1df043206a8.png)](https://github.com/jaredwhichard/Tech-Journal/home)
