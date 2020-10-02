@@ -1,6 +1,7 @@
 # Jared's Tech Journal
 A general resource from the classes I've taken studying cyber security and computer networking at Champlain College. 
 ## About Me
+A Cyber Security and Computer Networking Student at Champlain College destined to graduate during a pandemic in 2021
 * [LinkedIn](https://www.linkedin.com/in/jaredwhichard/)
 * [E-Mail](mailto:jared.whichard@mymail.champlain.edu)
 ## Course Journals
