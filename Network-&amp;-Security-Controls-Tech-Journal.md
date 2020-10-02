@@ -1,20 +1,42 @@
 # Jared's SEC-350 Tech Journal
 ## Enterprise is Hard, maybe this will help?
-Due to the structure of Enterprise Network & Security Controls centering around network configuration, I will approch this tech journal by going over individual systems along with their uses and examples of setup. This will be followed by a "Cheat Sheet" for assessments.
+Due to the structure of Enterprise Network & Security Controls centering around network configuration, I will approach this tech journal by going over individual systems along with their uses and examples of setup. This will be followed by a "Cheat Sheet" for assessments.
 <br> 
 💡 `Are you using vCenter??? Did you set your Network Adapters???`
+#### Table of Contents
+| [Ubuntu](#Ubuntu)           |                                                                                                 |
+| --------------------------- | ----------------------------------------------------------------------------------------------- |
+|                             | [Add a New User and Give them Sudo Permissions](#add-a-new-user-and-give-them-sudo-permissions) |
+|                             | [Change the Host Name](#change-the-host-name)                                                   |
+|                             | [Configure your Network Settings](#configure-your-network-settings) |
+| [VYOS](#vyos)               |  |
+|                             |  [Create and Save "Snapshots" of Firewall Configurations](#create-and-save-snapshots-of-firewall-configuration)|
+|                             |  [Set VYOS Hostname](#set-vyos-hostname)|
+|                             |  [Set Interfaces](#set-interfaces)|
+|                             |  [Set the default gateway and DNS server](#set-the-default-gateway-and-DNS-server)|
+|                             |  [Configure fw01 for NAT Forwarding](#configure-fw01-for-nat-forwarding)|
+|                             |  [Configure fw01 for DNS Forwarding](#configure-fw01-for-dns-forwarding)|
+|                             |  [Send Logs to a Logging Server](#send-logs-to-a-logging-server)|
+|                             |  [Set a Static Route](#set-a-static-route)|
+|                             |  [Create a New Firewall Zone](#create-a-new-firewall-zone)|
+|                             |  |
+| [CentOS](#centos)           |  |
+|                             |  |
+| [Windows 10](##windows-10)  |  |
+|                             |  |
+| [Cheat Sheet](#cheat-sheet) |  |
 
 # Ubuntu
-### In this course we use Ubuntu machines for standard Linux worstations
+### In this course we use Ubuntu machines for standard Linux workstations
 
 ## "How To" Guides
-### Add a new user and give them sudo permissions
+### Add a New User and Give them Sudo Permissions
 * We need to be sudo to preform these actions open the terminal and enter `sudo -i`
 * Add a new user `adduser jared`
 * Give the user a password enter `passwd jared _badpassword_`
 * Make the user a sudo user `usermod -aG sudo jared`
 
-### Change the host name
+### Change the Host Name
 * Check the current hostname `hostctl`
 * Change the hostname `sudo hostnamectl set-hostname _rw01-jared_`
 
@@ -33,6 +55,16 @@ VYOS is the system that we use for a Firewall. It is based on CentOS but operate
 There aren't a ton of resources for VYOS but the most complete one is the [VYOS User Guide](https://wiki.vyos.net/wiki/User_Guide) Note this document isn't always kept up to date, but it should provide the foundation for most operations. 
 
 ## "How To" Guides
+
+### Create and Save "Snapshots" of Firewall Configurations
+VYOS allows you to save the active configuration of your firewall. This Can be extremely helpful if you make a mistake that "breaks" your firewall. <br> 💡  I recommend saving your firewall between **each lab**. 
+* Enter configure mode: ` conf `
+* Save the configuration and name the save: ` save PostLab1 `
+* The configuration will then be saved to _/config/PostLab1_
+* We can then revert to that config using: ` load /config/PostLab1 `
+* If things seem to be working as intended, commit the changes: ` commit `
+* Save the changes: ` save `
+
 
 ### Set VYOS Hostname
 * Login to vyos terminal with the vyos account
