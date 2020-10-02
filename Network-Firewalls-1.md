@@ -28,5 +28,8 @@ Test network connectivity
 * Set the opposite firewall to log as well: ` set firewall name DMZ-to-WAN enable-default-log `
 * Commit to the changes: ` commit `
 * And save: ` save `
-* Create logs by trying to connect to web01 from RW01: wget http://172.16.50.3/
+* Create logs by trying to connect to web01 from RW01: ` wget http://172.16.50.3/ `
 * Then check the logs on fw01: ` tail /var/log/messages `
+### DMZ and LAN Traffic
+* Test your logs from web01 after log traffic is allowed through on log01: ` sudo ls /var/log/remote-syslog/web01-jared `
+* The command syntax is a pain, on log01: ` sudo find var/log/remote-syslog/web01-jared/ -iname "*testfw*" -exec cat {} \; `
