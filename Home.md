@@ -1,5 +1,5 @@
 # Jared's Tech Journal
-## Course Journal
+## Course Journals
 * [[SEC-350: Enterprise and Network Security Controls FA20]]
 * [[ SEC-300: Linux and Windows Hardening FA20 ]]
 * [[SEC-335: Ethical Hacking and Penetration Testing SP20]]
