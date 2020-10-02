@@ -1,2 +1,1 @@
-![Tech Journal Footer](https://user-images.githubusercontent.com/47866693/94944387-3038a400-04a7-11eb-8540-ebb692fd7435.png)
-Jared Whichard
+![Tech Journal Footer](https://user-images.githubusercontent.com/47866693/94946282-ddacb700-04a9-11eb-90b9-c5123cd7d4a5.png)
