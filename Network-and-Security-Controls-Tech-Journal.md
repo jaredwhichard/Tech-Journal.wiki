@@ -152,8 +152,16 @@ Example shown of FWMGMT
   * set zone-policy zone `(Zone Name, e.g. MGMT)` from `(Zone Name, e.g. LAN)` firewall name `(Firewall Name, e.g. LAN-to-MGMT)`
 
 ### Create Firewall Rule
-We are going to create rules for our firewall
-* Set the  
+We are going to create rules for our firewall, in particular we are going to allow users from the WAN to access our web service.
+* Set the rule to accept traffic: ` set firewall name WAN-to-DMZ rule 10 action accept `
+* Set the rule to allow traffic to the web01 address: ` set firewall name WAN-to-DMZ rule 10 destination address 172.16.50.3 `
+* Set what port you will allow traffic to travel in on, in this case http: ` set firewall name WAN-to-DMZ rule 10 destination port 80 `
+* Allow traffic to travel on TCP: ` set firewall name WAN-to-DMZ rule 10 protocol tcp `
+* Finally, set a description of the rule for future identification: ` set firewall name WAN-to-DMZ rule 10 description "Allow WAN Access to Web01 HTTP" ` 
+* If we try to connect now it will fail, this is because the opposite facing connection still is blocking all traffic
+* On the opposite facing connection we need to create a low numbered rule accepting traffic: ` set firewall name DMZ-to-WAN rule 1 action accept `
+* Then allow traffic that has already been established: ` set firewall name DMZ-to-WAN rule 1 state established enable `
+
 
 ### Add State Established rule
 * Set firewall name WAN-to-DMZ rule 1 state established enable 
