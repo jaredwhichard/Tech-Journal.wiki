@@ -11,7 +11,7 @@ Due to the structure of Enterprise Network & Security Controls centering around 
 |                             | [Change the Host Name](#change-the-host-name)                                                   |
 |                             | [Configure your Network Settings](#configure-your-network-settings) |
 | [VYOS](#vyos)               |  |
-|                             |  [Create and Save "Snapshots" of Firewall Configurations](#create-and-save-snapshots-of-firewall-configuration)|
+|                             |  [Create and Save "Snapshots" of Firewall Configurations](#create-and-save-snapshots-of-firewall-configurations)|
 |                             |  [Clear the Terminal](#clear-the-terminal) |
 |                             |  [Set VYOS Hostname](#set-vyos-hostname)|
 |                             |  [Set Interfaces](#set-interfaces)|
