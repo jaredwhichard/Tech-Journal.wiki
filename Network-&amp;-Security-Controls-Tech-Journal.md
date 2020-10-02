@@ -21,8 +21,19 @@ Due to the structure of Enterprise Network & Security Controls centering around 
 |                             |  [Create a New Firewall Zone](#create-a-new-firewall-zone)|
 |                             |  |
 | [CentOS](#centos)           |  |
+|                             |  [Add a Privileged User]|
+|                             |  |
+|                             |  |
+|                             |  |
+|                             |  |
+|                             |  |
+|                             |  |
+|                             |  |
 |                             |  |
 | [Windows 10](##windows-10)  |  |
+|                             |  |
+|                             |  |
+|                             |  |
 |                             |  |
 | [Cheat Sheet](#cheat-sheet) |  |
 
@@ -174,13 +185,15 @@ Linux utility open
 ### Resources 
 
 ## "How To" Guides
-### Add a privileged user from root. Important to has a named user account.
+### Add a Privileged User
+It is important to have a named user account with root privileges instead of logging in as root to complete administrative tasks.
 * adduser jared
 * passwd jared
   * This will allow you to enter your password twice, name it something catchy like: password1
 * usermod -aG wheel jared
 
-### Set the timezone to UTC
+### Set the Timezone 
+UTC is a good standard to use across systems because it is Universal and can account for systems, despite differing geographical locations.
 * First, check the current timezone: ` date `
 * If you are not already on UTC: ` sudo timedatectl set-timezone UTC `
 * Now the device should be on UTC: ` date `
