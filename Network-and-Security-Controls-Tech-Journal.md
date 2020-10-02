@@ -104,7 +104,7 @@ This should be a rather simple process, but the VYOS manual solution didn't work
 * Configure the default gateway, in this case fw01 uses the class WAN address as the gateway: ` set protocols static route 0.0.0.0/0 next-hop 10.0.17.2 `
 * set the DNS server to the same address: ` set system name-server 10.0.17.2 `
 * Commit to the changes: ` commit `
-* And save: ` save `
+* And save: ` save ` 
 
 On fw01, the gateway to our network, gateway address and DNS server are set to the class WAN 10.0.17.2, On the Mgmt firewall they are set to the Gateway Firewall. <br> 
 Example shown of FWMGMT
@@ -151,6 +151,10 @@ Example shown of FWMGMT
 * Create associated Firewalls
   * set zone-policy zone `(Zone Name, e.g. LAN)` from `(Zone Name, e.g. MGMT)` firewall name `(Firewall Name, e.g. MGMT-to-LAN)`
   * set zone-policy zone `(Zone Name, e.g. MGMT)` from `(Zone Name, e.g. LAN)` firewall name `(Firewall Name, e.g. LAN-to-MGMT)`
+
+### Create Firewall Rule
+
+
 ### Add State Established rule
 * Set firewall name WAN-to-DMZ rule 1 state established enable 
 ### Firewall Troubleshooting
