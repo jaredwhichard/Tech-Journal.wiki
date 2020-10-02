@@ -21,6 +21,7 @@ Due to the structure of Enterprise Network & Security Controls centering around 
 |                             |  [Send Logs to a Logging Server](#send-logs-to-a-logging-server)|
 |                             |  [Set a Static Route](#set-a-static-route)|
 |                             |  [Create a New Firewall Zone](#create-a-new-firewall-zone)|
+|                             |  [Create Firewall Rule](#create-firewall-rule)|
 |                             |  |
 | [CentOS](#centos)           |  |
 |                             |  [Add a Privileged User](#add-a-privileged-user)|
@@ -139,8 +140,6 @@ Example shown of FWMGMT
 ### Set a Static Route
 * Useful for getting packets through networks: ` set protocol static route (source IP/cidr) next-hop (dest IP) `
 
-
-
 ### Create a New Firewall Zone
 * Create and link firewall zones to interfaces: ` set zone-policy zone `(Zone Name, e.g. LAN)` interface `(interface name e.g. eth0)` `
 * Set simple Firewall rules
@@ -153,7 +152,8 @@ Example shown of FWMGMT
   * set zone-policy zone `(Zone Name, e.g. MGMT)` from `(Zone Name, e.g. LAN)` firewall name `(Firewall Name, e.g. LAN-to-MGMT)`
 
 ### Create Firewall Rule
-
+We are going to create rules for our firewall
+* Set the  
 
 ### Add State Established rule
 * Set firewall name WAN-to-DMZ rule 1 state established enable 
