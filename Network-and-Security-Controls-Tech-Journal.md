@@ -162,9 +162,10 @@ We are going to create rules for our firewall, in particular we are going to all
 * On the opposite facing connection we need to create a low numbered rule accepting traffic: ` set firewall name DMZ-to-WAN rule 1 action accept `
 * Then allow traffic that has already been established: ` set firewall name DMZ-to-WAN rule 1 state established enable `
 
-
 ### Add State Established rule
-* Set firewall name WAN-to-DMZ rule 1 state established enable 
+In many cases you will want to allow established connections, in cases like this you will want to set the rule as low as possible since VYOS applies rules from the bottom up.
+* Create firewall rule 1 for established connections: ` set firewall name WAN-to-DMZ rule 1 state established enable `
+
 ### Firewall Troubleshooting
 * tail /var/log/messages
 * show system
