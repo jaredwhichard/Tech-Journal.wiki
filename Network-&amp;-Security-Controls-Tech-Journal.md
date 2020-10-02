@@ -3,9 +3,10 @@
 Due to the structure of Enterprise Network & Security Controls centering around network configuration, I will approach this tech journal by going over individual systems along with their uses and examples of setup. This will be followed by a "Cheat Sheet" for assessments.
 <br> 
 💡 `Are you using vCenter??? Did you set your Network Adapters???`
-#### Table of Contents
-| [Ubuntu](#Ubuntu)           |                                                                                                 |
+
+|      Table of Contents      |                                                                                                 |
 | --------------------------- | ----------------------------------------------------------------------------------------------- |
+| [Ubuntu](#Ubuntu)           |                                                                                                 |
 |                             | [Add a New User and Give them Sudo Permissions](#add-a-new-user-and-give-them-sudo-permissions) |
 |                             | [Change the Host Name](#change-the-host-name)                                                   |
 |                             | [Configure your Network Settings](#configure-your-network-settings) |
@@ -21,19 +22,19 @@ Due to the structure of Enterprise Network & Security Controls centering around 
 |                             |  [Create a New Firewall Zone](#create-a-new-firewall-zone)|
 |                             |  |
 | [CentOS](#centos)           |  |
-|                             |  [Add a Privileged User]|
-|                             |  |
-|                             |  |
-|                             |  |
-|                             |  |
-|                             |  |
-|                             |  |
-|                             |  |
+|                             |  [Add a Privileged User](#add-a-privileged-user)|
+|                             |  [Set the Timezone](#set-the-timezone)|
+|                             |  [Install and Configure httpd for Web Services](##install-and-configure-httpd-for--web-services)|
+|                             |  [Configure rsyslog](#configure-rsyslog)|
+|                             |  [Configure Logging](#configure-logging)|
+|                             |  [Install Tree](#install-tree)|
+|                             |  [Disallow Remote Root Login](#disallow-remote-root-login)|
+|                             |  [Squid Config](#squid-config)|
 |                             |  |
 | [Windows 10](##windows-10)  |  |
-|                             |  |
-|                             |  |
-|                             |  |
+|                             |  [Add Users](#add-users)|
+|                             |  [Change the Host Name](#change-the-host-name-1)|
+|                             |  [Configure the Network Settings](#configure-the-network-settings)|
 |                             |  |
 | [Cheat Sheet](#cheat-sheet) |  |
 
