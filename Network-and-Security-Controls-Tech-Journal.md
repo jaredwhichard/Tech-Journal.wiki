@@ -12,7 +12,7 @@ Due to the structure of Enterprise Network & Security Controls centering around 
 |                             | [Configure your Network Settings](#configure-your-network-settings) |
 | [VYOS](#vyos)               |  |
 |                             |  [Create and Save "Snapshots" of Firewall Configurations](#create-and-save-snapshots-of-firewall-configuration)|
-|                             |  [Clear the Terminal(#clear-the-terminal) |
+|                             |  [Clear the Terminal](#clear-the-terminal) |
 |                             |  [Set VYOS Hostname](#set-vyos-hostname)|
 |                             |  [Set Interfaces](#set-interfaces)|
 |                             |  [Set the default gateway and DNS server](#set-the-default-gateway-and-DNS-server)|
