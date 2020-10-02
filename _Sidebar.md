@@ -1,3 +1,4 @@
+# [[Home]]
 ## Course Journals
   * [[SEC-350: Enterprise and Network Security Controls FA20]]
   * [[ SEC-300: Linux and Windows Hardening FA20 ]]
