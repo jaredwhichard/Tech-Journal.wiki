@@ -1,1 +1,1 @@
-![Tech Journal Footer](https://user-images.githubusercontent.com/47866693/94946282-ddacb700-04a9-11eb-90b9-c5123cd7d4a5.png)
+![Tech Journal Footer](https://user-images.githubusercontent.com/47866693/94946601-61ff3a00-04aa-11eb-9080-f1df043206a8.png)
