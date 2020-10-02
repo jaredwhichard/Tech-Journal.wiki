@@ -12,6 +12,7 @@ Due to the structure of Enterprise Network & Security Controls centering around 
 |                             | [Configure your Network Settings](#configure-your-network-settings) |
 | [VYOS](#vyos)               |  |
 |                             |  [Create and Save "Snapshots" of Firewall Configurations](#create-and-save-snapshots-of-firewall-configuration)|
+|                             |  [Clear the Terminal(#clear-the-terminal) |
 |                             |  [Set VYOS Hostname](#set-vyos-hostname)|
 |                             |  [Set Interfaces](#set-interfaces)|
 |                             |  [Set the default gateway and DNS server](#set-the-default-gateway-and-DNS-server)|
@@ -77,6 +78,9 @@ VYOS allows you to save the active configuration of your firewall. This Can be e
 * If things seem to be working as intended, commit the changes: ` commit `
 * Save the changes: ` save `
 
+### Clear the Terminal
+This should be a rather simple process, but the VYOS manual solution didn't work for me. This is useful for getting a fresh look at the terminal and especially for taking clean deliverable screenshots.
+* Clear the console with: ` clear con `
 
 ### Set VYOS Hostname
 * Login to vyos terminal with the vyos account
