@@ -2,7 +2,7 @@
 A general resource from the classes I've taken studying cyber security and computer networking at Champlain College. 
 ## About Me
 A Cyber Security and Computer Networking Student at Champlain College destined to graduate during a pandemic in 2021 <br>
-** 💾  [My GitHub](https://github.com/jaredwhichard)
+** 💾  [My GitHub](https://github.com/jaredwhichard) ** <br>
 ** 📍   Burlington, VT** <br>
 ** 🔗  [LinkedIn](https://www.linkedin.com/in/jaredwhichard/)** <br>
 ** 📧  [E-Mail](mailto:jared.whichard@mymail.champlain.edu)** <br>
