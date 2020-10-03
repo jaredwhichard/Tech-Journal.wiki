@@ -45,8 +45,9 @@ Add a rule to allow http from the LAN
 ![LAN to DMZRule](https://user-images.githubusercontent.com/47866693/94978996-4f0e5900-04ee-11eb-81a0-8f0151c42ae0.PNG)
 
 ### LAN-to-WAN
-* Create a LAN to WAN firewall: ` set zone-policy zone WAN from LAN firewall name LAN-to-WAN `
+
 * Log traffic from LAN to WAN: ` set firewall name LAN-to-WAN enable-default-log `
 * Drop all traffic by default: ` set firewall name LAN-to-WAN default-action drop `
+* Create a LAN to WAN firewall: ` set zone-policy zone WAN from LAN firewall name LAN-to-WAN `
 * Create an established connection rule from LAN-to-WAN: ` set firewall name LAN-to-WAN rule 1 action accept `
 * Create firewall rule 1 for established connections: ` set firewall name LAN-to-WAN rule 1 state established enable `
