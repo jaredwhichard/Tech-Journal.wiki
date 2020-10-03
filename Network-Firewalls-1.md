@@ -58,9 +58,13 @@ Add a rule to allow http from the LAN
 * ` set firewall name MGMT-to-LAN enable-default-log `
 * ` set firewall name LAN-to-MGMT default-action drop `
 * ` set firewall name LAN-to-MGMT enable-default-log `
+
 * Create associated Firewalls
+* ` set zone-policy zone LAN interface eth0 `
+* ` set zone-policy zone MGMT interface eth1 `
 * ` set zone-policy zone LAN from MGMT firewall name MGMT-to-LAN `
 * ` set zone-policy zone MGMT from LAN firewall name LAN-to-MGMT `
+
 * Create Unique Rules
 * ` set firewall name LAN-to-MGMT rule 10 action accept `
 * ` set firewall name LAN-to-MGMT rule 10 destination port 514 `
