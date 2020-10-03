@@ -177,7 +177,16 @@ In many cases you will want to allow established connections, in cases like this
 * show zone
 
 ### How to set a Static Route
-* Useful for geting packets through networks: ` set protocol static route (source IP/cidr) next-hop (dest IP) `
+* Useful for getting packets through networks: ` set protocol static route (source IP/cidr) next-hop (dest IP) `
+
+### Create a NAT Destination and Port Forwarding
+Create a Nat destination rule so devices from the WAN can access web01 by browsing to FW01
+* Set an interface to listen on: ` set nat destination rule 10 inbound-interface eth0 `
+* Set the address to forward traffic to: ` set nat destination rule 10 translation address 172.16.50.3 `
+* Set the address to listen to: ` set nat destination rule 10 protocol tcp `
+* Set the Port for traffic to listen to: ` set nat destination rule 10 destination port 80 `
+* Set a description for the rule: ` set nat destination rule 10 description "Port Forwarding HTTP from WAN to Web01"
+
 
 ### Set a Proxy Rule
 * set firewall name LAN-to-DMZ rule 20 action accept
