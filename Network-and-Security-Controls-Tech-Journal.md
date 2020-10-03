@@ -143,10 +143,10 @@ Example shown of FWMGMT
 ### Create a New Firewall Zone
 * Create and link firewall zones to interfaces: ` set zone-policy zone `(Zone Name, e.g. LAN)` interface `(interface name e.g. eth0)` `
 * Set simple Firewall rules
-  * set firewall name `(Firewall, e.g. MGMT-to-LAN)` default-action dropset zone
-  * set firewall name `(Firewall, e.g. MGMT-to-LAN)` enable-default-log
-  * set firewall name `(Opposite Facing Firewall, e.g. LAN-to-MGMT)` default-action drop
-  * set firewall name `(Opposite Facing Firewall, e.g. LAN-to-MGMT)` enable-default-log
+  * set firewall name `(Firewall, e.g. MGMT-to-LAN)` default-action drop 
+  * set firewall name `(Firewall, e.g. MGMT-to-LAN)` enable-default-log 
+  * set firewall name `(Opposite Facing Firewall, e.g. LAN-to-MGMT)` default-action drop 
+  * set firewall name `(Opposite Facing Firewall, e.g. LAN-to-MGMT)` enable-default-log 
 * Create associated Firewalls
   * set zone-policy zone `(Zone Name, e.g. LAN)` from `(Zone Name, e.g. MGMT)` firewall name `(Firewall Name, e.g. MGMT-to-LAN)`
   * set zone-policy zone `(Zone Name, e.g. MGMT)` from `(Zone Name, e.g. LAN)` firewall name `(Firewall Name, e.g. LAN-to-MGMT)`
