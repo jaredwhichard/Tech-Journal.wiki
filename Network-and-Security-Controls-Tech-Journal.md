@@ -143,7 +143,7 @@ Example shown of FWMGMT
 ### Create a New Firewall Zone
 * Create and link firewall zones to interfaces: ` set zone-policy zone `(Zone Name, e.g. LAN)` interface `(interface name e.g. eth0)` `
 * Set simple Firewall rules
-  * set firewall name `(Firewall, e.g. MGMT-to-LAN)` default-action drop
+  * set firewall name `(Firewall, e.g. MGMT-to-LAN)` default-action dropset zone
   * set firewall name `(Firewall, e.g. MGMT-to-LAN)` enable-default-log
   * set firewall name `(Opposite Facing Firewall, e.g. LAN-to-MGMT)` default-action drop
   * set firewall name `(Opposite Facing Firewall, e.g. LAN-to-MGMT)` enable-default-log
@@ -164,6 +164,7 @@ We are going to create rules for our firewall, in particular we are going to all
 
 ### Add State Established rule
 In many cases you will want to allow established connections, in cases like this you will want to set the rule as low as possible since VYOS applies rules from the bottom up.
+* VYOS reads rules in order from lowest to highest, we want established connections to be allowed first so this will be rule 1: ` set firewall name WAN-to-DMZ rule 1 action accept `
 * Create firewall rule 1 for established connections: ` set firewall name WAN-to-DMZ rule 1 state established enable `
 
 ### Firewall Troubleshooting
