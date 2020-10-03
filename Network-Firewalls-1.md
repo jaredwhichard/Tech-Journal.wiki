@@ -61,6 +61,7 @@ Add a rule to allow http from the LAN
 * Create associated Firewalls
 * ` set zone-policy zone LAN from MGMT firewall name MGMT-to-LAN `
 * ` set zone-policy zone MGMT from LAN firewall name LAN-to-MGMT `
+* Create Unique Rules
 * ` set firewall name LAN-to-MGMT rule 10 action accept `
 * ` set firewall name LAN-to-MGMT rule 10 destination port 514 `
 * ` set firewall name LAN-to-MGMT rule 10 destination port 514 `
