@@ -32,6 +32,8 @@ Due to the structure of Enterprise Network & Security Controls centering around 
 |                             |  [Install Tree](#install-tree)|
 |                             |  [Disallow Remote Root Login](#disallow-remote-root-login)|
 |                             |  [Squid Config](#squid-config)|
+|                             |  [Delete the Default Web Page](#delete-the-default-web-page)|
+|                             |  [Create Custom index Page(#create-custom-index-page)]|
 |                             |  |
 | [Windows 10](##windows-10)  |  |
 |                             |  [Add Users](#add-users)|
@@ -276,7 +278,13 @@ UTC is a good standard to use across systems because it is Universal and can acc
 Check Functionality with:
 * sudo systemctl status squid
 * firewall-cmd --list-all
-***
+
+### Delete the Default Web Page
+* Open the welcome.conf file in a text editor and comment out all of the lines: ` sudo vi /etc/httpd/conf.d/welcome.conf `
+
+### Create Custom index Page
+* Write a page in html: ` vi /var/www/html/index.html `
+
 ## Windows 10
 ### Description 
 Typical user workstation
