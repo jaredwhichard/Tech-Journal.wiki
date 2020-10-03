@@ -68,7 +68,6 @@ Add a rule to allow http from the LAN
 * Create Unique Rules
 * ` set firewall name LAN-to-MGMT rule 10 action accept `
 * ` set firewall name LAN-to-MGMT rule 10 destination port 514 `
-* ` set firewall name LAN-to-MGMT rule 10 destination port 514 `
 * ` set firewall name LAN-to-MGMT rule protocol udp `
 * ` set firewall name LAN-to-MGMT rule 20 action accept `
 * ` set firewall name LAN-to-MGMT rule 20 destination address 172.16.200.10 `
