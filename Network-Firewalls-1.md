@@ -30,6 +30,23 @@ Test network connectivity
 * And save: ` save `
 * Create logs by trying to connect to web01 from RW01: ` wget http://172.16.50.3/ `
 * Then check the logs on fw01: ` tail /var/log/messages `
+
 ### DMZ and LAN Traffic
 * Test your logs from web01 after log traffic is allowed through on log01: ` sudo ls /var/log/remote-syslog/web01-jared `
 * The command syntax is a pain, on log01: ` sudo find var/log/remote-syslog/web01-jared/ -iname "*testfw*" -exec cat {} \; `
+
+
+### LAN to DMZ
+
+* Add an established connection rule from DMZ-to-LAN: ` set firewall name DMZ-to-LAN rule 1 action accept `
+* Create firewall rule 1 for established connections: ` set firewall name DMZ-to-LAN rule 1 state established enable `
+
+Add a rule to allow http from the LAN
+![LAN to DMZRule](https://user-images.githubusercontent.com/47866693/94978996-4f0e5900-04ee-11eb-81a0-8f0151c42ae0.PNG)
+
+### LAN-to-WAN
+* Create a LAN to WAN firewall: ` set zone-policy zone WAN from LAN firewall name LAN-to-WAN `
+* Log traffic from LAN to WAN: ` set firewall name LAN-to-WAN enable-default-log `
+* Drop all traffic by default: ` set firewall name LAN-to-WAN default-action drop `
+* Create an established connection rule from LAN-to-WAN: ` set firewall name LAN-to-WAN rule 1 action accept `
+* Create firewall rule 1 for established connections: ` set firewall name LAN-to-WAN rule 1 state established enable `
