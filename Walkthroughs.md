@@ -4,5 +4,5 @@
 |                          Classes                           |           Lab           |
 | ---------------------------------------------------------- | ----------------------- |
 | [[SEC-350: Enterprise and Network Security Controls FA20]] | [[Network Firewalls 1]] |  
-| [[SEC-350: Enterprise and Network Security Controls FA20]] | [[Tunneling and Port Forwarding |
+| [[SEC-350: Enterprise and Network Security Controls FA20]] | [[Tunneling and Port Forwarding]] |
 | | |                                                                                           
