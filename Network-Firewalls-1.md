@@ -51,3 +51,22 @@ Add a rule to allow http from the LAN
 * Create a LAN to WAN firewall: ` set zone-policy zone WAN from LAN firewall name LAN-to-WAN `
 * Create an established connection rule from LAN-to-WAN: ` set firewall name LAN-to-WAN rule 1 action accept `
 * Create firewall rule 1 for established connections: ` set firewall name LAN-to-WAN rule 1 state established enable `
+
+### Create LAN and MGMT zones on fw-mgmt
+* On FW-MGMT, check your interfaces: ` show interfaces `
+* ` set firewall name MGMT-to-LAN default-action drop `
+* ` set firewall name MGMT-to-LAN enable-default-log `
+* ` set firewall name LAN-to-MGMT default-action drop `
+* ` set firewall name LAN-to-MGMT enable-default-log `
+* Create associated Firewalls
+* ` set zone-policy zone LAN from MGMT firewall name MGMT-to-LAN `
+* ` set zone-policy zone MGMT from LAN firewall name LAN-to-MGMT `
+* ` set firewall name LAN-to-MGMT rule 10 action accept `
+* ` set firewall name LAN-to-MGMT rule 10 destination port 514 `
+* ` set firewall name LAN-to-MGMT rule 10 destination port 514 `
+* ` set firewall name LAN-to-MGMT rule protocol udp `
+* ` set firewall name LAN-to-MGMT rule 20 action accept `
+* ` set firewall name LAN-to-MGMT rule 20 destination address 172.16.200.10 `
+* ` set firewall name LAN-to-MGMT rule 20 protocol icmp `
+* ` set firewall name MGMT-to-LAN rule 1 action accept `
+* ` set firewall name MGMT-to-LAN rule 1 state established enable `
