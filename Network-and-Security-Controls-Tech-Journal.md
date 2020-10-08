@@ -232,7 +232,7 @@ Linux utility open
 ## "How To" Guides
 ### Add a Privileged User
 It is important to have a named user account with root privileges instead of logging in as root to complete administrative tasks.
-* adduser jared
+* useradd jared (adduser)
 * passwd jared
   * This will allow you to enter your password twice, name it something catchy like: password1
 * usermod -aG wheel jared
