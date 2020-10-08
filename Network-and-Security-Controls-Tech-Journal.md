@@ -22,6 +22,9 @@ Due to the structure of Enterprise Network & Security Controls centering around 
 |                             |  [Set a Static Route](#set-a-static-route)|
 |                             |  [Create a New Firewall Zone](#create-a-new-firewall-zone)|
 |                             |  [Create Firewall Rule](#create-firewall-rule)|
+|                             |  [Create a NAT Destination and Port Forwarding](#create-a-NAT-destination-and-port-forwarding)|
+|                             |  [Allow Network Time Protocol](#allow-network-time-protocol)|
+|                             |  |
 |                             |  |
 | [CentOS](#centos)           |  |
 |                             |  [Add a Privileged User](#add-a-privileged-user)|
@@ -187,6 +190,18 @@ Create a Nat destination rule so devices from the WAN can access web01 by browsi
 * Set the Port for traffic to listen to: ` set nat destination rule 10 destination port 80 `
 * Set a description for the rule: ` set nat destination rule 10 description "Port Forwarding HTTP from WAN to Web01"
 
+### Allow Network Time Protocol
+We use NTP to keep of systems running on a uniform time, this requires them to connect to an outside server that keeps the same time, NTP operates on port 123 using the UDP protocol.
+* Open the config terminal: ` conf `
+* Create a new firewall rule that will allow devices in the DMZ to connect out: ` set firewall name DMZ-to-WAN rule 15 action accept `
+* Define the specific device that is allowed to connect: ` set firewall name DMZ-to-WAN rule 15 destination address 172.16.50.3 `
+* Assign a particular port number: ` set firewall name DMZ-to-WAN rule 15 destination port 123 `
+* And a protocol: ` set firewall name DMZ-to-WAN rule 15 protocol udp `
+* Finally, create a description that identifies the rule: ` set firewall name DMZ-to-WAN rule 15 description "Allow web01 to access an NTP server for uniform time services"
+* You will also need to make a rule facing the other way that allows established traffic if one does not already exist: ` set firewall name WAN-to-DMZ rule 1 action accept `
+* Then allow traffic that has already been established: ` set firewall name DMZ-to-WAN rule 1 state established enable `
+* Commit the changes: ` commit `
+* Save the changes: ` save `
 
 ### Set a Proxy Rule
 * set firewall name LAN-to-DMZ rule 20 action accept
