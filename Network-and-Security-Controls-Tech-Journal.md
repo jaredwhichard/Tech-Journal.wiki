@@ -36,7 +36,7 @@ Due to the structure of Enterprise Network & Security Controls centering around 
 |                             |  [Disallow Remote Root Login](#disallow-remote-root-login)|
 |                             |  [Squid Config](#squid-config)|
 |                             |  [Delete the Default Web Page](#delete-the-default-web-page)|
-|                             |  [Create Custom index Page(#create-custom-index-page)]|
+|                             |  [Create Custom index Page](#create-custom-index-page)|
 |                             |  |
 | [Windows 10](##windows-10)  |  |
 |                             |  [Add Users](#add-users)|
@@ -197,7 +197,7 @@ We use NTP to keep of systems running on a uniform time, this requires them to c
 * Define the specific device that is allowed to connect: ` set firewall name DMZ-to-WAN rule 15 destination address 172.16.50.3 `
 * Assign a particular port number: ` set firewall name DMZ-to-WAN rule 15 destination port 123 `
 * And a protocol: ` set firewall name DMZ-to-WAN rule 15 protocol udp `
-* Finally, create a description that identifies the rule: ` set firewall name DMZ-to-WAN rule 15 description "Allow web01 to access an NTP server for uniform time services"
+* Finally, create a description that identifies the rule: ` set firewall name DMZ-to-WAN rule 15 description "Allow web01 to access an NTP server for uniform time services" `
 * You will also need to make a rule facing the other way that allows established traffic if one does not already exist: ` set firewall name WAN-to-DMZ rule 1 action accept `
 * Then allow traffic that has already been established: ` set firewall name DMZ-to-WAN rule 1 state established enable `
 * Commit the changes: ` commit `
