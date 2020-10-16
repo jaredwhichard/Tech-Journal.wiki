@@ -138,7 +138,7 @@ Example shown of FWMGMT
 
 ### Send Logs to a Logging Server
 * Open the config terminal: ` conf `
-* Set a destination for logs to be sent to: ` set system host 172.16.200.10 facility authpriv level info `
+* Set a destination for logs to be sent to: ` set system syslog host 172.16.200.10 facility authpriv level info `
 * Commit the changes: ` commit `
 * Save the changes: ` save `
 
