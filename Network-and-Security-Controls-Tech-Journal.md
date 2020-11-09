@@ -194,7 +194,7 @@ Create a Nat destination rule so devices from the WAN can access web01 by browsi
 We use NTP to keep of systems running on a uniform time, this requires them to connect to an outside server that keeps the same time, NTP operates on port 123 using the UDP protocol.
 * Open the config terminal: ` conf `
 * Create a new firewall rule that will allow devices in the DMZ to connect out: ` set firewall name DMZ-to-WAN rule 15 action accept `
-* Define the specific device that is allowed to connect: ` set firewall name DMZ-to-WAN rule 15 destination address 172.16.50.3 `
+* Define the specific device that is allowed to connect: ` set firewall name DMZ-to-WAN rule 15 destination address 172.16.50.5 `
 * Assign a particular port number: ` set firewall name DMZ-to-WAN rule 15 destination port 123 `
 * And a protocol: ` set firewall name DMZ-to-WAN rule 15 protocol udp `
 * Finally, create a description that identifies the rule: ` set firewall name DMZ-to-WAN rule 15 description "Allow web01 to access an NTP server for uniform time services" `
@@ -243,6 +243,20 @@ UTC is a good standard to use across systems because it is Universal and can acc
 * If you are not already on UTC: ` sudo timedatectl set-timezone UTC `
 * Now the device should be on UTC: ` date `
 * If you have a service like rsyslog running that activly uses system time, make sure to restart it: ` sudo systemctl restart rsyslog `
+
+### Configure and enable NTP
+* A service called chron uses the same port as ntp so it needs to be disabled, this stops the service: ` systemctl stop chronyd `
+* Then disable the service from starting on boot: ` systemctl disable chronyd `
+* And ensure that the service has been stopped successfully: ` sudo systemctl status chronyd `
+* Now we will install NTP (Make sure that outbound connections are allowed through your VYOS firewall): ` yum install ntp `
+* Allow the port NTP uses through the local firewall: ` firewall-cmd --zone=public --add-port=123/udp --permanent `
+* Refresh the firewall: ` firewall-cmd --reload ~
+* View the local firewall rules to ensure that 123/UDP is allowed: ~ firewall-cmd --list-all `
+* Following the steps above, if you are not already on UTC: ` sudo timedatectl set-timezone UTC `
+* Now it is time to start the NTP service: ` systemctl start ntpd `
+* Enable the service to start on boot: ` systemctl enable ntpd `
+* Finally, check its status: ` systemctl status ntpd `
+* In order for this to work in our environment, NTP needs to be allowed through the VYOS firewall, instructions for this particular rule will be found in the VYOS section of the tech journal.
 
 
 ### Install and Configure httpd for  Web Services
