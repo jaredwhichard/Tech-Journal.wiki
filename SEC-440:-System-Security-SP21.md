@@ -4,7 +4,9 @@
 
 Students in this course will integrate concepts from the previous courses in the security sequence into a comprehensive perspective of security for an information system. The security topics will include hardware, software, malware, protocols, threat models, services, analysis, social engineering, employee responsibility, recovery, incident response, and prevention.  Students will gain practical experience in securing an operational network while maintaining necessary services.
 </br>
-### SEC-440 Environment Layout
+### SEC-440 Projects
+
+* [[ Project 1: Network Redundancy]] 
 
 ***
 ## [[Systems Security Tech Journal]]
