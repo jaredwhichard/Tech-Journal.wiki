@@ -11,8 +11,7 @@ These network configurations are made in vCenter to create the virtual environme
 | xubuntu-wan | SEC440-01-WAN |  | |
 | xubuntu-lan | SEC440-01-LAN |  | |
 | web01 | SEC440-01-LAN |  | |
-| web02 | SEC440-01-LAN |  | | 
-| mgmt01 | SEC440-01-LAN |  | |
+
 
 ## Assign Appropriate Network Configurations
 
@@ -20,6 +19,8 @@ These network configurations are made in vCenter to create the virtual environme
 
 1. Set hostname: vyos1-jared
 2. Set interfaces
+3. Set the default gateway and DNS server to the class gateway: 10.0.17.2
+
 
 #### Set Interfaces
 * Enter configure mode: ` conf `
@@ -34,11 +35,20 @@ These network configurations are made in vCenter to create the virtual environme
 | eth1 | 10.0.5.2/24 | SEC440-LAN |
 | eth2 | 10.0.6.2/24 | SEC440-OPT |
 
+#### Set the default gateway and DNS server.
+* Open the config terminal: ` conf `
+* Configure the default gateway, in this case vyos1 & vyos2 use the class WAN address as the gateway: ` set protocols static route 0.0.0.0/0 next-hop 10.0.17.2 `
+* set the DNS server to the same address: ` set system name-server 10.0.17.2 `
+* Commit to the changes: ` commit `
+* And save: ` save ` 
+
 
 ### vyos2
 
 1. Set hostname: vyos2-jared
 2. Set interfaces
+3. Set the DNS server to the class gateway: 10.0.17.2
+4. Set the default gateway and DNS server to the class gateway: 10.0.17.2
 
 | Interface |  IP Address | Description | 
 | -- | -- | -- |
@@ -46,14 +56,40 @@ These network configurations are made in vCenter to create the virtual environme
 | eth1 | 10.0.5.3/24 | SEC440-LAN |
 | eth2 | 10.0.6.3/24 | SEC440-OPT |
 
+### xubuntu-wan
+
+1. Set connection
+2. Set the hostname
+
+Change the settings for wired connection 1, IPv4 Settings
+
+| IP Address | Netmask | Gateway | DNS Server |
+| -- | -- | -- | -- |
+| 10.0.17.41 | 24 | 10.0.17.2 | 10.0.17.2 |
+* Open a terminal and change the hostname with sudo: ` sudo hostname xubuntu-wan-jared `
+
+### xubuntu-lan
+
+1. Set connection
+2. Set the hostname
+
+Change the settings for wired connection 1, IPv4 Settings
+| IP Address | Netmask | Gateway | DNS Server |
+| -- | -- | -- | -- |
+| 10.0.5.6 | 24 | 10.0.5.2 | 10.0.5.2 |
+
+
+* Open a terminal and change the hostname with sudo: ` sudo hostname xubuntu-lan-jared `
+
+### VYOS Redundancy
+
+#### NAT Rules 
+These rules were added to both the primary and secondary vyos firewall
+* ` set nat destination rule 10 description "Port Forward: HTTP to web01" `
+* ` set nat destination rule 10 destination port 80 `
+* ` set nat destination rule 10 inbound-interface eth0 `
+* ` set nat destination rule 10 protocol tcp `
+* ` set nat destination rule 10 translation address 10.0.5.100 `
 
 
 
-### Create and Save "Snapshots" of Firewall Configurations
-VYOS allows you to save the active configuration of your firewall. This Can be extremely helpful if you make a mistake that "breaks" your firewall. <br> 💡  I recommend saving the firewall between **each project**. 
-* Enter configure mode: ` conf `
-* Save the configuration and name the save: ` save PostProject1 `
-* The configuration will then be saved to _/config/PostProject1_
-* We can then revert to that config using: ` load /config/PostProject1 `
-* If things seem to be working as intended, commit the changes: ` commit `
-* Save the changes: ` save `
