@@ -92,29 +92,78 @@ Change the settings for wired connection 1, IPv4 Settings
 
 ### VYOS Redundancy
 
-#### NAT Rules 
-These rules were added to both the primary and secondary vyos firewall
-* ` set nat destination rule 10 description "Port Forward: HTTP to web01" `
-* ` set nat destination rule 10 destination port 80 `
-* ` set nat destination rule 10 inbound-interface eth0 `
-* ` set nat destination rule 10 protocol tcp `
-* ` set nat destination rule 10 translation address 10.0.5.100 `
+#### VRRP Configuration
+**vyos1- the Primary Firewall**
+WAN
+```
+set high-availability vrrp group wangroup11 interface eth0
+set high-availability vrrp group wangroup11 priority 100
+set high-availability vrrp group wangroup11 virtual-address 10.0.17.81/24
+set high-availability vrrp group wangroup11 vrid 161
+```
+LAN
+```
+set high-availability vrrp group langroup11 interface eth1
+set high-availability vrrp group langroup11 priority 100
+set high-availability vrrp group langroup11 virtual-address 10.0.5.1/24
+set high-availability vrrp group langroup11 vrid 161
+ 
+```
+OPT
+```
+set high-availability vrrp group optgroup11 interface eth2
+set high-availability vrrp group optgroup11 priority 100
+set high-availability vrrp group optgroup11 virtual-address 10.0.6.1/24
+set high-availability vrrp group optgroup11 vrid 161
+```
 
-### web01
-Disallow root logins as a security measure
+#### NAT Rules 
+
+**Port Forward HTTP traffic from WAN to web01**
+```
+set nat destination rule 10 description "Port Forward: HTTP to web01" 
+set nat destination rule 10 destination port 80 
+set nat destination rule 10 inbound-interface eth0 
+set nat destination rule 10 protocol tcp 
+set nat destination rule 10 translation address 10.0.5.100
+```
+
+**Port Forward SSH traffic from WAN to web01**
+```
+set nat destination rule 20 description "Port Forward: SSH to web01"
+set nat destination rule 20 destination port 22
+set nat destination rule 20 inbound-interface eth0
+set nat destination rule 20 protocol tcp
+set nat destination rule 20 translation address 10.0.5.100
+```
+**NAT from LAN to WAN**
+```
+set nat source rule 10 description "NAT from LAN to WAN"
+set nat source rule 10 outbound-interface eth0
+set nat source rule 10 source address 10.0.5.0/24
+set nat source rule 10 translation address masquerade
+```
+
+
+### Bring web01 Online 
+
+#### Disallow root logins as a security measure
 * ` vi /etc/ssh/sshd_config `
-Adjust local firewall settings
-* ` sudo firewall-cmd --add-port=80/tcp --permanent `
-* ` sudo firewall-cmd --add-port=443/tcp --permanent `
-* ` sudo firewall-cmd --reload `
-* ` sudo firewall-cmd --list-all `
-install apache web server
-* ` yum -y install httpd `
-* ` systemctl enable httpd `
-* ` systemctl start httpd `
-* ` systemctl status httpd `
-* ` vi /var/www/html/index.html `
-  *  ` <h1>Welcome to Jared's SEC-440 Site</h> `
+  * Uncomment ` #PermitRootLogin yes ` and change it to ` PermitRootLogin no `
+
+#### Adjust local firewall settings
+* Allow http connections to be made: ` sudo firewall-cmd --add-port=80/tcp --permanent `
+* Allow https connections to be made:` sudo firewall-cmd --add-port=443/tcp --permanent `
+* Reload the firewall to update the changes: ` sudo firewall-cmd --reload `
+* Check the firewall rules to see that the new ones have been added: ` sudo firewall-cmd --list-all `
+
+#### Install Apache
+* Install apache web server: ` yum -y install httpd `
+* Enable apache to start on boot: ` systemctl enable httpd `
+* Start apache: ` systemctl start httpd `
+* Check its status to ensure it is running: ` systemctl status httpd `
+* Add a homepage: ` vi /var/www/html/index.html `
+  *  Using a text editor you can make a html website here: ` <h1>Welcome to Jared's SEC-440 Site</h> `
 
 
 
