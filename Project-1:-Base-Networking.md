@@ -103,7 +103,7 @@ Assign the proper network adapters in vCenter to create the virtual environment 
 * Give the new user sudo privileges: ` sudo -aG wheel jared `
 * Start securing web01 by restricting ssh sessions from signing in as root: ` vi /etc/ssh/sshd_config `
   * Uncomment ` #PermitRootLogin yes ` and change it to ` PermitRootLogin no `
-  * Save and write the file
+  * Save and write the file  
 In the next section, Apache will be installed on web01 and it will be configured as a simple webserver.  
 
 ## Proceed to [[ Project 1: Network Redundancy Guide ]]
