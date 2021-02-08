@@ -76,10 +76,19 @@ Change the settings for wired connection 1, IPv4 Settings
 Change the settings for wired connection 1, IPv4 Settings
 | IP Address | Netmask | Gateway | DNS Server |
 | -- | -- | -- | -- |
-| 10.0.5.6 | 24 | 10.0.5.2 | 10.0.5.2 |
+| 10.0.5.6 | 24 | 10.0.5.1 | 10.0.5.1 |
 
 
 * Open a terminal and change the hostname with sudo: ` sudo hostname xubuntu-lan-jared `
+
+### web01
+1. assign the network settings
+2. set hostname: web01-jared
+3. Add a named, sudo user
+
+| IP Address | Gateway | DNS Server |
+| -- | -- | -- | 
+| 10.0.5.100/24 | 10.0.5.1 | 10.0.5.1 |
 
 ### VYOS Redundancy
 
@@ -90,6 +99,22 @@ These rules were added to both the primary and secondary vyos firewall
 * ` set nat destination rule 10 inbound-interface eth0 `
 * ` set nat destination rule 10 protocol tcp `
 * ` set nat destination rule 10 translation address 10.0.5.100 `
+
+### web01
+Disallow root logins as a security measure
+* ` vi /etc/ssh/sshd_config `
+Adjust local firewall settings
+* ` sudo firewall-cmd --add-port=80/tcp --permanent `
+* ` sudo firewall-cmd --add-port=443/tcp --permanent `
+* ` sudo firewall-cmd --reload `
+* ` sudo firewall-cmd --list-all `
+install apache web server
+* ` yum -y install httpd `
+* ` systemctl enable httpd `
+* ` systemctl start httpd `
+* ` systemctl status httpd `
+* ` cat "web01-jared" >> /var/www/html/index.html `
+
 
 
 
