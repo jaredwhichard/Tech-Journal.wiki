@@ -1,18 +1,5 @@
-
-
-
-| Network Addresses |  |  |  |  |  |
-| - | - | - | - | - | - |
-| vyos1-eth0(wan) | vyos01-eth1(lan) | vyos01-eth1(opt) | vyos2-eth0(wan) | vyos2-eth1(lan) | vyos2-eth1(opt)|  
-|   10.0.17.21    | 10.0.5.2/24      | 10.0.6.2/24      | 10.0.17.61      | 10.0.5.3/24     |  10.0.6.3      | 
-| Virutal IP(wan) | Virutal IP(lan)  | Virutal IP(opt)  | xubuntu-wan(wan) | xubuntu-lan(lan) | web01(lan) |
-| 10.0.17.81/24   | 10.0.5.1         | 10.0.6.1         | 10.0.17.41      | 10.0.5.6 | 10.0.5.100 |
- 
-
-
-
 ## Assign Appropriate Cabling 
-These network configurations are made in vCenter to create the virtual environment. 
+These network configurations are made in vCenter to create the virtual environment for this project.  
 | System | Network Adapter 1 | Network Adapter 2 | Network Adapter 3 |
 | -- | -- | -- | -- |
 | vyos1 |  SEC440-01-WAN | SEC440-01-LAN | SEC440-01-OPT |
@@ -21,7 +8,15 @@ These network configurations are made in vCenter to create the virtual environme
 | xubuntu-lan | SEC440-01-LAN |  | |
 | web01 | SEC440-01-LAN |  | |
 
+***
 
+| Network Addresses |  |  |  |  |  |
+| - | - | - | - | - | - |
+| vyos1-eth0(wan) | vyos01-eth1(lan) | vyos01-eth1(opt) | vyos2-eth0(wan) | vyos2-eth1(lan) | vyos2-eth1(opt)|  
+|   10.0.17.21    | 10.0.5.2/24      | 10.0.6.2/24      | 10.0.17.61      | 10.0.5.3/24     |  10.0.6.3      | 
+| Virutal IP(wan) | Virutal IP(lan)  | Virutal IP(opt)  | xubuntu-wan(wan) | xubuntu-lan(lan) | web01(lan) |
+| 10.0.17.81/24   | 10.0.5.1         | 10.0.6.1         | 10.0.17.41      | 10.0.5.6 | 10.0.5.100 |
+ 
 ## Assign Network Configurations and basic setup
 
 ### vyos1
