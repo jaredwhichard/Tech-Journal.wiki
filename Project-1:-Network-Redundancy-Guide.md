@@ -117,4 +117,8 @@ By default, this limits attackers to no more than 3 login attempts every 30s. Do
   * Change ` ChallengeResponseAuthentication no ` to ` ChallengeResponseAuthentication yes `
 * Restart ssh to enact the changes: ` sudo systemctl restart sshd.service `
 
+***
 
+### Proceed to [[ Project 1: Testing ]]
+or
+### Back to [[ Project 1 ]]
