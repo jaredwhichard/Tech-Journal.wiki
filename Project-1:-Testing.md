@@ -3,13 +3,13 @@ Video Demo of Test Commands
 
 ***
 
-| Test #1 | Description/Objective | Command/s Run |
-| -| - | - |
-| 1 | If we curl the WAN interface (eth0) on vyos01 from WAN it should return web01 | curl http://10.0.17.17 |
-| 2 | Curl the WAN interface (eth0) on vyos2 from WAN it will return web01 | curl http://10.0.17.57 | 
-| 3 | Curl the WAN interface on the VRRP ip we configured at the start | curl http://10.0.17.77 |
-| 4 | We can verify the funct. of our vrrp ip address from xubuntu-wan by using ARP | arp -a | 
-| 5 | Also from our xubuntu-wan box, we can verify that SSH works with MFA to web01 | ssh jared@10.0.17.81 | 
-| 6 | Now from xubuntu-lan (after testing dns & internet) use ARP to show VRRP | arp -a |
-| 7 | Gateway disconnection check (uncheck interface on vyos01) | Disconnect interface, rerun 1-4 |
-| 8 | Use tracepath to show each step along route to champlain.edu | tracepath -m 3 champlain.edu |
+| Test  | Location | Description/Objective | Command  |
+| -| - | - | - |
+| 1 | ubuntu(wan) | Curl vyos1's WAN interface (eth0), it should return web01 | ` curl http://10.0.17.21 ` |
+| 2 | ubuntu(wan) | Curl vyos2's WAN interface (eth0), it should return web01 | ` curl http://10.0.17.61 ` | 
+| 3 | ubuntu(wan) | Curl VRRP's WAN interface it should return web01 | ` curl http://10.0.17.81 ` |
+| 4 | ubuntu(wan) | Examine the arp table to test the functionality of VRRP, should show vyos1 | ` arp -a  `| 
+| 5 | ubuntu(wan) | Create an ssh conection to web01 using MFA | ` ssh jared@10.0.17.81 ` | 
+| 6 | xubuntu(lan)| Test dns & internet then use ARP to show VRRP | ` arp -a ` |
+| 7 | vCenter | Primary gateway failure check (uncheck interface on vyos01) | Disconnect interface, rerun tests 1-4 |
+| 8 | xubuntu(lan) | Use tracepath to show each step along route to champlain.edu | ` tracepath -m 3 champlain.edu ` |
