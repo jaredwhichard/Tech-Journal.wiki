@@ -10,4 +10,7 @@ Students in this course will integrate concepts from the previous courses in the
   * [[ Project 1: Base Networking ]]
   * [[ Project 1: Network Redundancy Guide ]]
   * [[ Project 1: Testing ]]
+* VYOS Config Files
+  * [vyos1](https://github.com/jaredwhichard/Tech-Journal/blob/master/PostProject1_vyos1.txt)
+  * [vyos2](https://github.com/jaredwhichard/Tech-Journal/blob/master/PostProject1_vyos2.txt)
 
