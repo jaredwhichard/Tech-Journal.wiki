@@ -113,7 +113,8 @@ install apache web server
 * ` systemctl enable httpd `
 * ` systemctl start httpd `
 * ` systemctl status httpd `
-* ` cat "web01-jared" >> /var/www/html/index.html `
+* ` vi /var/www/html/index.html `
+  *  ` <h1>Welcome to Jared's SEC-440 Site</h> `
 
 
 
