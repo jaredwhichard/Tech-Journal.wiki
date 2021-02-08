@@ -106,4 +106,8 @@ Assign the proper network adapters in vCenter to create the virtual environment 
   * Save and write the file  
 In the next section, Apache will be installed on web01 and it will be configured as a simple webserver.  
 
-## Proceed to [[ Project 1: Network Redundancy Guide ]]
+***
+
+### Proceed to [[ Project 1: Network Redundancy Guide ]]
+or
+### Back to [[Project 1  ]]
