@@ -11,8 +11,3 @@ Students in this course will integrate concepts from the previous courses in the
   * [[ Project 1: Network Redundancy Guide ]]
   * [[ Project 1: Testing ]]
 
-***
-## [[Systems Security Tech Journal]]
-### This section includes walkthroughs for common processes preformed in class, along with some very specific examples.
-## [[Systems Security Trouble Shooting]]
-### This section covers some common troubleshooting methods I've found in order to identify issues in the environment.
