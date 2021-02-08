@@ -6,7 +6,7 @@ Students in this course will integrate concepts from the previous courses in the
 </br>
 ### SEC-440 Projects
 
-* Project 1
+* [[ Project 1 ]]
   * [[ Project 1: Base Networking ]]
   * [[ Project 1: Network Redundancy Guide ]]
   * [[ Project 1: Testing ]]
