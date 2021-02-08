@@ -93,3 +93,5 @@ Change the settings for wired connection 1, IPv4 Settings
 | IP Address | Gateway | DNS Server |
 | -- | -- | -- | 
 | 10.0.5.100/24 | 10.0.5.1 | 10.0.5.1 |
+
+## Proceed to [[ Project 1: Network Redundancy Guide ]]
