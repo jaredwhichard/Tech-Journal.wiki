@@ -1,6 +1,6 @@
 
-Video Demo of Test Commands
 
+[Video Demo of Test Commands](https://champlain.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=48a3d597-b337-42de-bc66-acc90092650c)
 ***
 
 | Test  | Location | Description/Objective | Command  |
