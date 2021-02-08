@@ -165,6 +165,22 @@ set nat source rule 10 translation address masquerade
 * Add a homepage: ` vi /var/www/html/index.html `
   *  Using a text editor you can make a html website here: ` <h1>Welcome to Jared's SEC-440 Site</h> `
 
+### Multi-factor Authentication
+
+* ` sudo yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm `
+* ` sudo yum install google-authenticator `
+* As the priviliged user runt google authenticator to gererate a key: ` google-authenticator `
+* You will the be asked a variety of questions:
+  * Do you want me to update your "~/.google_authenticator" file? 
+    * (y/n) y
+  * Do you want to disallow multiple uses of the same authentication token? This restricts you to one login about every 30s, but it increases your chances to notice or even prevent man-in-the-middle attacks 
+    * (y/n) y
+  * By default, tokens are good for 30 seconds. In order to compensate for possible time-skew between the client and the server, we allow an extra token before and after the current time. If you experience problems with poor time synchronization, you can increase the window from its default size of +-1min (window size of 3) to about +-4min (window size of 17 acceptable tokens). Do you want to do so? 
+    * (y/n) n
+  * If the computer that you are logging into isn't hardened against brute-force login attempts, you can enable rate-limiting for the authentication module. 
+By default, this limits attackers to no more than 3 login attempts every 30s. Do you want to enable rate-limiting 
+    * (y/n) y
+
 
 
 
