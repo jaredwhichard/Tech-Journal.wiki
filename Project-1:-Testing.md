@@ -13,3 +13,4 @@ Video Demo of Test Commands
 | 6 | xubuntu(lan)| Test dns & internet then use ARP to show VRRP | ` arp -a ` |
 | 7 | vCenter | Primary gateway failure check (uncheck interface on vyos01) | Disconnect interface, rerun tests 1-4 |
 | 8 | xubuntu(lan) | Use tracepath to show each step along route to champlain.edu | ` tracepath -m 3 champlain.edu ` |
+### Back to [[ SEC 440: System Security SP21 ]]
