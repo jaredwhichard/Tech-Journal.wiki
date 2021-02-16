@@ -14,7 +14,8 @@ Addresses: 10.0.5.101/24
 Gateway: 10.0.5.1
 DNS: 10.0.5.1
 ```
-Before closing NMTUI, set the system hostname: ` web02-jared `
+* Before closing NMTUI, set the system hostname: ` web02-jared `
+* OK and exit until logged out, then log back in using the new priviledged user account
 
 ### Adjust local firewall settings
 * Allow http connections to be made: ` sudo firewall-cmd --add-port=80/tcp --permanent `
@@ -28,5 +29,9 @@ Before closing NMTUI, set the system hostname: ` web02-jared `
 * Start apache: ` systemctl start httpd `
 * Check its status to ensure it is running: ` systemctl status httpd `
 * Add a homepage: ` vi /var/www/html/index.html `
-  *  Using a text editor you can make a html website here: ` <h1>Welcome to Jared's SEC-440 Site</h> `
+  *  Using a text editor you can make a html website here: 
+``` 
+<h1>Welcome to Jared's SEC-440 Site</h> 
+
+```
   
