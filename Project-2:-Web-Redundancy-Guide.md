@@ -31,7 +31,13 @@ DNS: 10.0.5.1
 * Add a homepage: ` vi /var/www/html/index.html `
   *  Using a text editor you can make a html website here: 
 ``` 
-<h1>Welcome to Jared's SEC-440 Site</h> 
+<html>
+<h1>Welcome to Jared's SEC-440 Site</h1>
+<body>
+<p> Hostname is: web02-jared  </p>
+</body>
+</html>
 
 ```
+* After updateing the index.html restart apache to enact the changes: ` systemctl restart httpd `
   
