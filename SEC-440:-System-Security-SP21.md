@@ -11,5 +11,5 @@ Students in this course will integrate concepts from the previous courses in the
   * [[ Project 1: Network Redundancy Guide ]]
   * [[ Project 1: Testing ]]
 * [[ Project 2 ]]
-* [[ Project 3 ]] Ransomware Attack and Mitigation
+* [[ Project 3: Ransomware Attack and Mitigation ]] 
 
