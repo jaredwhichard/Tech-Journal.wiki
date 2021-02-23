@@ -10,7 +10,7 @@
 |                                                 | [Attack Plan](#attack-plan)                             |
 | [Mitigation](#mitigation)                       |                                                         |
 |                                                 |                                                         |                                                         
-| [[ Jared's Journal ]]                           |                                                         |                                                                              | [Liam's Journal]()                              |                                                         |                                                       
+| [[ Jared's Journal ]]                           |                                                         |                                                                              | [Liam's Journal](Add a link here later)         |                                                         |                                                       
 
 
 # Ransomware Background
