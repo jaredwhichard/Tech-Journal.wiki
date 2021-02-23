@@ -2,3 +2,12 @@
 During this project two week I got the chance to work together with LS on creating a ransomware attack and mitigation strategy.
 We were given the choice of target operating system and language to write the attack in, and based on our experience, chose to attack a Windows target using Python.  
 During the first stage of the Project we focused on research and information gathering. I was pleasantly surprised to find a good deal of information on  the process designed for ethical hackers and red-teamers. One of the main features commonly omitted from these open source examples is the process involving the encrypted key being sent to a remote Command and Control server. This is done to prevent accessible tools to be used for malicious purposes and seemed to me like a practice that we should mirror.
+
+## How Does Ransomware Work?
+Ransomware is usually spread through some type of social engineering strategy. For example, a victim may receive an email that appears to be legitimate carrying an attachment. If the attachment is opened, the ransomware is executed, causing the victims files to be locked away.  
+
+## How to Prevent Ransomware
+While there is no "Golden Rule" to prevent from constantly evolving attacks, there are some generally useful strategies that can reduce the risk of ransomware.
+* **Operating System Updates** are usually implemented to fix bugs or vulnerabilities. Fewer vulnerabilities means less exploits for attackers to target. Since ransomware is rarely targeted, it might me less likely to be updated frequently, meaning and updated system might be protected against an older form of ransomware.
+* **Trust, but Verify** Since ransomware is commonly delivered through social engineering methods like email, try and verify attachments before opening them. Unless you know what a program is and what it is going to do, don't install it or give it administrative privileges'.
+* ** Monitor your Software ** for system wide applications, system administrators may choose to implement software whitelisting practices. Whitelisting essentials creates a library of software that is allowed to be run, blocking anything that has not been approved by the system administrators.  Another way to monitor your software is to use anti-virus software. Anti-virus software usually has a list of known, malicious software that it uses to create a blacklist. This way, if you 
