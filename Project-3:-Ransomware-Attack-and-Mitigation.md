@@ -1,18 +1,18 @@
 # Ransomware Attack and Mitigation
 
-|                        |                                                 |                                                         |
-| ---------------------- | ----------------------------------------------- | --------------------------------------------------------| 
-|  Group Journal         |                                                 |                                                         |
-|                        | [Ransomware Background](#ransomware-background) |                                                         |
-|                        |                                                 | [How Does Ransomware Work?](#how-does-ransomware-work)  |
-|                        |                                                 | [How to Prevent Ransomware](#how-tp-prevent-ransomware) |
-|                        | [Attack](#attack)                               |                                                         |
-|                        |                                                 | [Attack Plan](#attack-plan)                             |
-|                        | [Mitigation](#mitigation)                       |                                                         |
-|                        |                                                 |                                                         |
-|  [[ Jared's Journal ]] |                                                 |                                                         |
-|    [Liam's Journal]()  |                                                 |                                                         |
-|                        |                                                 |                                                         |
+|   Group Journal                                 |                                                         |
+| ----------------------------------------------- | --------------------------------------------------------| 
+|                                                 |                                                         |
+| [Ransomware Background](#ransomware-background) |                                                         |
+|                                                 | [How Does Ransomware Work?](#how-does-ransomware-work)  |
+|                                                 | [How to Prevent Ransomware](#how-tp-prevent-ransomware) |
+| [Attack](#attack)                               |                                                         |
+|                                                 | [Attack Plan](#attack-plan)                             |
+| [Mitigation](#mitigation)                       |                                                         |
+|                                                 |                                                         |                                                         
+| [[ Jared's Journal ]]                           |                                                         |                                                                              | [Liam's Journal]()                              |                                                         |                                                       
+
+
 # Ransomware Background
 
 ## How Does Ransomware Work?
