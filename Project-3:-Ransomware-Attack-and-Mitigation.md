@@ -8,7 +8,7 @@
 |                                                 | [How to Prevent Ransomware](#how-tp-prevent-ransomware) |
 | [Attack](#attack)                               |                                                         |
 |                                                 | [Attack Plan](#attack-plan)                             |
-| [Mitigation](https://github.com/jaredwhichard/Tech-Journal/wiki/Mitigation-of-Ransomware#mitigation-of-ransomware)                       |                                                         |
+| [Mitigation](Mitigation-of-Ransomware)                       |                                                         |
 |                                                 |                                                         |                                                         
 | [[ Jared's Journal ]]                           |                                                         |                                                                              | [Liam's Journal](Add a link here later)         |                                                         |                                                       
 
