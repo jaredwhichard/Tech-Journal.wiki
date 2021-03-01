@@ -8,7 +8,7 @@
 |                                                 | [How to Prevent Ransomware](#how-tp-prevent-ransomware) |
 | [Attack](#attack)                               |                                                         |
 |                                                 | [Attack Plan](#attack-plan)                             |
-| [Mitigation](#mitigation)                       |                                                         |
+| [Mitigation]()                       |                                                         |
 |                                                 |                                                         |                                                         
 | [[ Jared's Journal ]]                           |                                                         |                                                                              | [Liam's Journal](Add a link here later)         |                                                         |                                                       
 
