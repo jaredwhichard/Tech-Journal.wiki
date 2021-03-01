@@ -1,3 +1,2 @@
 # Mitigation of Ransomware
-
-## Backing up Data using Shadow Copy
+To mitigate the effects of ransomware there are a few options available, but we decided upon backing up the system as this is the best method for keeping data available and secure. To do this we chose to use Shadow Copy for our windows backup.
