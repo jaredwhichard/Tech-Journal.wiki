@@ -41,3 +41,23 @@ DNS: 10.0.5.1
 ```
 * After updateing the index.html restart apache to enact the changes: ` systemctl restart httpd `
   
+## Update Firewalls for OPT Network
+
+* DNS Forwarding, allow-from 10.0.17.0 and listen address 10.0.17.81. Both vyos
+* NAT OPT to WAN 10.0.6.0/24 on both
+
+## High Availability Proxy Setup
+* Set the netplan
+  * Netplan for ha1
+  * Netplan for ha2
+* apply the netplan 
+* Update the servers: ` sudo apt-get update ` 
+
+### Configuring High Availability with Keepalived
+keepalived uses VRRP (Virtual Router Redundancy Protocol) which I was able to use in establishing VYOS redundancy in [[ Project 1 ]]
+
+* Install keepalived: ` sudo apt-get install keepalived `
+
+
+## Useful Sources
+* Redhat: [Using Keepalived for managing simple failover in clusters](https://www.redhat.com/sysadmin/ha-cluster-linux)
