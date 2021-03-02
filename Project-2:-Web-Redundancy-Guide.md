@@ -83,7 +83,57 @@ network:
 keepalived uses VRRP (Virtual Router Redundancy Protocol) which I was able to use in establishing VYOS redundancy in [[ Project 1 ]]
 
 * Install keepalived: ` sudo apt-get install keepalived `
-
+* Keepalive config: ` sudo vi /etc/keepalived/keepalived.conf `
+  * Keepalived config for ha1
+```
+root@HAProxy1-jared:~# cat /etc/keepalived/keepalived.conf
+vrrp_instance VI_1 {
+        state MASTER
+        interface ens160
+        virtual_router_id 51
+        priority 255
+        advert_int 1
+        authentication {
+              auth_type PASS
+              auth_pass 1878
+        }
+        virtual_ipaddress {
+              10.0.6.10/24
+        }
+}
+```
+  * Keepalived config for ha2
+```
+champuser@HAProxy2-jared:~$ cat /etc/keepalived/keepalived.conf   
+vrrp_instance VI_1 {
+        state BACKUP
+        interface ens160
+        virtual_router_id 51
+        priority 254
+        advert_int 1
+        authentication {
+              auth_type PASS
+              auth_pass 1878
+        }
+        virtual_ipaddress {
+              10.0.6.10/24
+        }
+}
+```
+* Start the keepalived service: ` sudo service keepalived start `
+* Check the network address on both systems: ` ip-brief address show `
+  * The primary server will show both it's own address and the VIP (Virtual IP)
+```
+root@HAProxy1-jared:~# ip -brief address show
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+ens160           UP             10.0.6.11/24 10.0.6.10/24 fe80::250:56ff:feb3:4963/64
+```
+  * The secondary server will only its own address
+```
+root@HAProxy2-jared:~# ip -brief address show
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+ens160           UP             10.0.6.12/24 fe80::250:56ff:feb3:ef1b/64
+```
 
 ## Useful Sources
 * Redhat: [Using Keepalived for managing simple failover in clusters](https://www.redhat.com/sysadmin/ha-cluster-linux)
