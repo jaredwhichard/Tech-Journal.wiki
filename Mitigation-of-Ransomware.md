@@ -2,4 +2,4 @@
 To mitigate the effects of ransomware there are a few options available, but we decided upon backing up the system as this is the best method for keeping data available and secure. To do this we chose to use Shadow Copy for our windows backup. Shadow Copy is a feature that has been incorporated into windows since Windows Server 2003. The other name for Shadow Copy is Volume Snapshot Service (VSS), and as the name implies VSS is a backup copy of the original files or folders, which may even be created while the files and folders are open and in use. When Shadow Copies are created, it means that the system is configured to store the files and folders in a partition as hidden files to be used to revert the system to an older state.
 
 ## How to Setup VSS on Windows 
-To setup VSS you first need to navigate to Control Panel -> System & Security -> System ->* System Protection   
+To setup VSS you first need to navigate to Control Panel -> System & Security -> System -> System Protection   
