@@ -47,10 +47,36 @@ DNS: 10.0.5.1
 * NAT OPT to WAN 10.0.6.0/24 on both
 
 ## High Availability Proxy Setup
-* Set the netplan
+* Set the netplan: ` sudo vi /etc/netplan/00-installer-config.yaml ` 
   * Netplan for ha1
+```
+# Jareds HAProxy1 Netplan
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens160:
+     dhcp4: no
+     addresses: [10.0.6.11/24]
+     gateway4: 10.0.6.1
+     nameservers:
+       addresses: [10.0.6.1]
+ ```
   * Netplan for ha2
-* apply the netplan 
+```
+# Jareds HAProxy2 Netplan
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens160:
+     dhcp4: no
+     addresses: [10.0.6.12/24]
+     gateway4: 10.0.6.1
+     nameservers:
+       addresses: [10.0.6.1]
+ ```
+* apply the netplan: ` netplan apply `
 * Update the servers: ` sudo apt-get update ` 
 
 ### Configuring High Availability with Keepalived
