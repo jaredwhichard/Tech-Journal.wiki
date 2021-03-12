@@ -10,7 +10,7 @@ Students in this course will integrate concepts from the previous courses in the
   * [[ Project 1: Base Networking ]]
   * [[ Project 1: Network Redundancy Guide ]]
   * [[ Project 1: Testing ]]
-* [[ Project 2 ]]
+* [[ Project 2: Web Redundancy ]]
 * [[ Project 3: Ransomware Attack and Mitigation ]] 
 * [[ Project 4: Web Application and Database Redundancy ]]
 
