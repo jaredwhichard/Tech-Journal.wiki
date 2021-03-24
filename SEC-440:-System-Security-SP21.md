@@ -16,4 +16,5 @@ Students in this course will integrate concepts from the previous courses in the
   * [[ Project 2: Testing ]]
 * [[ Project 3: Ransomware Attack and Mitigation ]] 
 * [[ Project 4: Web Application and Database Redundancy ]]
+* [[ Lab 1: Wireguard using NoWire ]]
 
