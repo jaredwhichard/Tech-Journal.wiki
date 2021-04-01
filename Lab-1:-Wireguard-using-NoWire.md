@@ -120,7 +120,7 @@ sudo systemctl enable wg-quick@wg0
 View the VPN with: ` sudo ./wireguard-server.sh `
 
 ** On the client: apt update
-* apt install apache2 php php-ssh2 php-sqlite3 sqlite3 php-mbstring php-imagick jq bc qrencode
+* apt install php-ssh2 php-sqlite3 sqlite3 php-mbstring php-imagick jq bc qrencode
 * git clone https://github.com/thedunston/nowire.git
 * cd nowire/
 * sudo bash client-nowire.sh -h
