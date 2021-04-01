@@ -22,19 +22,25 @@ During this lab I will be implementing a Wireguard VPN tunnel with the [NoWire](
 
 ## Create a Self-Signed certificate for Apache
 
-* ` sudo apt update `
-* ` sudo apt install apache2 `
-* ` sudo apt install php libapache2-mod-php php-mysql `
-* ` sudo nano /etc/apache2/mods-enabled/dir.conf `
+
+### Install Apache
+* Update the available packages:  ` sudo apt update `
+* Install apache2: ` sudo apt install apache2 `
+* Install php: ` sudo apt install php libapache2-mod-php `
+* Trigger index.php instead of index.html: ` sudo vi /etc/apache2/mods-enabled/dir.conf `
   * Move index.php to the second file after DirectoryIndex, the config shold be edited to look like the one below:
 ```
 <IfModule mod_dir.c>
     DirectoryIndex index.php index.html index.cgi index.pl index.xhtml index.htm
 </IfModule>
 ```
-* ` sudo systemctl restart apache2 `
-* ` sudo systemctl status apache2 `
+
+* Restart apache to enable the changes: ` sudo systemctl restart apache2 `
+* Check the status: ` sudo systemctl status apache2 `
   * Press ` Q ` to exit the status reading
+
+
+
 * Create a key and certificate pair: ` sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/private/apache-selfsigned.key -out /etc/ssl/certs/apache-selfsigned.crt `
   * You will be prompted to enter some details to be included in the certificate, I entered the following and left the remianing blank:
     * Country Name (2 letter code) [AU]: ` US `
@@ -90,6 +96,8 @@ SSLSessionTickets Off
 </IfModule>
 ```
 
+* ` sudo apache2ctl configtest `
+* ` sudo systemctl restart apache2 `
 
 
 ## Initialize Wireguard using NoWire
