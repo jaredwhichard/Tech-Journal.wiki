@@ -46,8 +46,8 @@ During this lab I will be implementing a Wireguard VPN tunnel with the [NoWire](
     * Country Name (2 letter code) [AU]: ` US `
     * State or Province Name (full name) [Some-State]: ` Vermomt `
     * Locality Name (eg, city) []: ` Burlington `
-    * Common Name (e.g. server FQDN or YOUR name) []: _server_IP_address__
-* ` sudo vi- /etc/apache2/conf-available/ssl-params.conf `
+    * Common Name (e.g. server FQDN or YOUR name) []: _server_IP_address_
+* ` sudo vi /etc/apache2/conf-available/ssl-params.conf `
    * The config I used comes from DigitalOcean and should be pasted into the file:
 ```
 SSLCipherSuite EECDH+AESGCM:EDH+AESGCM:AES256+EECDH:AES256+EDH
