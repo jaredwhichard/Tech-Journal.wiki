@@ -29,8 +29,8 @@
 #### Setting a payload
 
 * Example of setting a payload: ` set PAYLOAD windows/shell/bind_tcp `
-  * staged payload, meaning the shell will execute first and trigger the bind_tcp from the victim. Staged payloads are traditionally smaller then regular payloads. Example: windows/shell/bind_tcp
-  *Regular Payload, larger then a staged payload. Example: windows/shell_bind_tcp
+  * staged payload, meaning the shell will execute first and trigger the bind_tcp from the victim. Staged payloads are traditionally smaller then regular payloads. Example: ` windows/shell/bind_tcp `
+  * Regular Payload, larger then a staged payload. Example: ` windows/shell_bind_tcp `
 
 #### Workspaces
 Workspaces act as a save file for the recon and exploits preformed during a session.
