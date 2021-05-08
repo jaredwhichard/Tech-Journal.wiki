@@ -34,6 +34,10 @@ The most common clues are these two events:
 The exploit also has the ability to corrupt the domain controller if the password is not replaced post exploit
 
 ## Further Research & Sources
+* NIST- [CVE-2020-1472](https://nvd.nist.gov/vuln/detail/CVE-2020-1472)
+
+* Secura- [White Pages](https://www.secura.com/blog/zero-logon)
+
 * StormWind Studios- [Protect Your Organization from the ZeroLogon Attack](https://youtu.be/RXZS1yKD8FQ)
 
 * DarkSec- [TryHackMe Zero Logon Official Walkthrough](https://youtu.be/yN-QeaoRWv0)
