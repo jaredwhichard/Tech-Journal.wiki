@@ -10,7 +10,7 @@ This attack is simple to leverage if you have a foothold in the same network as 
 * Install python3: ` sudo apt install python3 `
 * Install distutils: ` sudo apt install python3-distutils `
 * Install pip: ` sudo apt install python3-pip `
-* Install virtual environment for python: python3 -m pip install virtualenv `
+* Install virtual environment for python: ` python3 -m pip install virtualenv `
 * Create a virtual environment to put the attack script in: ` python3 -m virtualenv ZeroLogonEnv `
 * Enter the virtual environment: ` source ZeroLogonEnv/bin/activate `
 * Install the most recent version of the [impacket](https://github.com/SecureAuthCorp/impacket) module, at least 0.9.22: ` pip install git+https://github.com/SecureAuthCorp/Impacket `
