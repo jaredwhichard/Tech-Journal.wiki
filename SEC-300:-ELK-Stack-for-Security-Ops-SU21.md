@@ -9,6 +9,18 @@ This lab is extremely simple if you are comfortable with virtual machines. For m
 ***
 
 * #### Lab 1-2 - Installing ELK
+This lab has us installing the pieces that comprise the Elastic Stack on the Ubuntu desktop version that I configured previously.
+* ##### Installing Elasticsearch
+Elasticsearch is used to search through data, it is able to analyze the full text of data and index search terms.    
+* When the config file is created you need to include your system's IP address. Make sure to be cognizant of this if you redesign your network design later. It can feel like every system allows you to check your network configurations in a different way, as a reminder Ubuntu 20.04 utilizes: ` ip addr show `
+* When it comes to creating the Elasticsearch config you might be reminded that your text editor of voice is not included in Ubuntu. I am more comfortable using vi, but decided to practice with vim which can be installed like so: ` sudo apt-get install vim `
+* ##### Installing Logstash
+Logstash runs on java and needs version 8-11. My system was already running version 11.0.11
+* ##### Installing Kibana
+
+* ##### Installing Beats
+
+* ##### Utilize Sample Data
 
 ***
 
