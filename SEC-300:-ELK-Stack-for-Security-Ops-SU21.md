@@ -17,11 +17,12 @@ Elasticsearch is used to search through data, it is able to analyze the full tex
 * ##### Installing Logstash
 Logstash runs on java and needs version 8-11. My system was already running version 11.0.11
 * ##### Installing Kibana
-
+Make sure to include your private IP for the Kibana file which can be found after install at: ` /etc/kibana/kibana.yml `  
+After starting Kibana it can take a moment for the server to start but browsing to your http://<YourPrivateIP>:5601/status should open the Kibana dashboard.
 * ##### Installing Beats
-
+Super simple with little configuration, for this lab we are utilizing MetricBeat.
 * ##### Utilize Sample Data
-
+Stalled my system
 ***
 
 ### **Module 2** Working with Elasticsearch
