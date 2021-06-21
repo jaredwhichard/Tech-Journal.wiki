@@ -27,3 +27,11 @@ Stalled my system
 
 ### **Module 2** Working with Elasticsearch
 * #### Lab 2-1 - Elasticsearch Queries
+
+### **Module 3** - Working with Beats
+* #### Lab 3-1 Configuring Metricbeat
+* #### Lab 3-2 Configuring Filebeat
+
+### **Module 4** Working with Logstash
+* #### Lab 4-1 Configuring Logstash
+* #### Lab 4-2 Auditbeat with Logstash
