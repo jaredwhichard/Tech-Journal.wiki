@@ -11,8 +11,8 @@ This lab is extremely simple if you are comfortable with virtual machines. For m
 * #### Lab 1-2 - Installing ELK
 This lab has us installing the pieces that comprise the Elastic Stack on the Ubuntu desktop version that I configured previously.
 * ##### Installing Elasticsearch
-Elasticsearch is used to search through data, it is able to analyze the full text of data and index search terms.    
-* When the config file is created you need to include your system's IP address. Make sure to be cognizant of this if you redesign your network design later. It can feel like every system allows you to check your network configurations in a different way, as a reminder Ubuntu 20.04 utilizes: ` ip addr show `
+Elasticsearch is used to search through data; it can analyze the full text of data and index search terms.    
+* When the config file is created, you need to include your system's IP address. Make sure to be cognizant of this if you redesign your network design later. It can feel like every system allows you to check your network configurations differently; as a reminder, Ubuntu 20.04 utilizes: ` ip addr show `
 * When it comes to creating the Elasticsearch config you might be reminded that your text editor of voice is not included in Ubuntu. I am more comfortable using vi, but decided to practice with vim which can be installed like so: ` sudo apt-get install vim `
 * ##### Installing Logstash
 Logstash runs on java and needs version 8-11. My system was already running version 11.0.11
@@ -35,3 +35,14 @@ Stalled my system
 ### **Module 4** Working with Logstash
 * #### Lab 4-1 Configuring Logstash
 * #### Lab 4-2 Auditbeat with Logstash
+
+Kibana shines as a graphical interface for the Eleasticsearch data, allowing for customized visualization and data analysis. 
+There are multiple types of searches that Kibana supports:
+* Free Text- easy to utilize, will search everything if not narrowed down. Use "" around an exact term you want to find.
+* Field Level-
+* Logical Statements- Allows for the use of boolean logic, case sensitive
+* Proximity- Use ~2 to look for something within 2 characters of your query. Useful for finding slight variations in usernames or URLs.  
+Kibana also includes an autofill for common searches and incorporates your data into the fill for added convenience. 
+You can create your own filters for common searches and pin them to your Discover page.
+Visualizations can be used as much as your imagination allows. Heat maps can be useful, gauges allow you to monitor system usage.
+Audit Beat doesn't seems to work with LXC, Linux Containers as it requires a full kernel to possess logs.
