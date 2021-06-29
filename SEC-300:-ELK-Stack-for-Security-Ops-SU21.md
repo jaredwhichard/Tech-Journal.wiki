@@ -30,6 +30,12 @@ Stalled my system
 
 ### **Module 3** - Working with Beats
 * #### Lab 3-1 Configuring Metricbeat
+* Throughout the installation we haven't enabled the services in the stack. If the server is shut down without enabling the service they will need to be restarted. 
+  * Eleastisearch: `sudo service elasticsearch status` & `sudo service elasticsearch start`
+  * Kibana: `sudo service kibana status` & `sudo service kibana start`
+  * Metricbeat: `sudo service metricbeat status` & `sudo service metricbeat start`
+  * Logstash: `sudo service logstash status` & `sudo service logstash start`
+
 * #### Lab 3-2 Configuring Filebeat
 
 ### **Module 4** Working with Logstash
